@@ -1,0 +1,35 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC028 — Colisão Transversal [Lógico] — Papel do ego: Causador
+# ODD      : Curva / Anoitecer / Chuva
+# Modal    : Multi-veículo
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc028_colisao_transversal_causador_logico:
+
+    ego: car
+    npc: car
+
+    ego_speed: speed
+    keep(ego_speed in [50kph..100kph])
+    npc_speed: speed
+    keep(npc_speed in [50kph..100kph])
+    trigger_dist: length
+    keep(trigger_dist in [30m..80m])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            road(type: curved)
+            weather(condition: rain)
+            lighting(condition: dusk)
+        serial():
+            wait(distance(from: ego, to: npc) < trigger_dist)
+            ego.enter_road() with:
+                direction(perpendicular: true)

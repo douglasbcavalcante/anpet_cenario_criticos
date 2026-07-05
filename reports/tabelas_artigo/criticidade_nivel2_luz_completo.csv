@@ -1,0 +1,5 @@
+grupo,n_celulas,feaf_mediana,feaf_max,icl_mediana,icl_max
+Noturno,3422,0.18,1856.87,0.0036,0.3169
+Diurno,3003,0.0,858.11,0.0,0.3163
+Amanhecer,1926,0.0,157.13,0.0,0.3163
+Anoitecer,1861,0.0,97.81,0.0,0.3163

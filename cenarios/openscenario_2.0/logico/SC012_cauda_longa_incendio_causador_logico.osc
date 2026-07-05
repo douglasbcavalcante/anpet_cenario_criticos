@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC012 — Incêndio [Lógico] — Papel do ego: Causador
+# ODD      : Declive/Aclive / Noturno / Outro
+# Modal    : Multi-veículo+Pesado
+# Acidentes: 3  Óbitos: 8  Taxa: 266.7%
+# FEAF     : 1.3  Wilson (95%): 43.8%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc012_incendio_causador_logico:
+
+    ego: car
+    npc: truck
+
+    ego_speed: speed
+    keep(ego_speed in [50kph..100kph])
+    desvio_time: time
+    keep(desvio_time in [3.0s..10.0s])
+    lane_offset: length
+    keep(lane_offset in [2.5m..6.0m])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            road(type: sloped)
+            weather(condition: dry)
+            lighting(condition: night)
+        serial():
+            wait(elapsed_time() > desvio_time)
+            ego.change_lane() with:
+                offset(lane_offset)
+                direction(toward_shoulder: true)

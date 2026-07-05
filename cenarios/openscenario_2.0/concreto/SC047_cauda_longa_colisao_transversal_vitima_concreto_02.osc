@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC047 — Colisão Transversal [Concreto 02] — Papel do ego: Vítima
+# ODD      : Declive/Aclive / Noturno / Chuva
+# Modal    : Multi-veículo+Pesado+Ciclista
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc047_colisao_transversal_vitima_concreto_02:
+
+    ego: car
+    npc: truck
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(60.6kph)
+            road(type: sloped)
+            weather(condition: rain, fog_range: 180.7m, precipitation: 0.375, friction: 0.590)
+            lighting(condition: night)
+        serial():
+            wait(distance(from: ego, to: npc) < 43.9m)
+            npc.enter_road() with:
+                speed(59.2kph)
+                direction(perpendicular: true)

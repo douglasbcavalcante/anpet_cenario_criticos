@@ -1,0 +1,49 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC042 — Atropelamento Pedestre [Lógico] — Papel do ego: Espectador
+# ODD      : Reta / Amanhecer / Seco
+# Modal    : Pesado+Ciclista
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc042_atropelamento_pedestre_espectador_logico:
+
+    ego: car
+    npc: truck
+    ped: pedestrian
+
+    ego_speed: speed
+    keep(ego_speed in [70kph..120kph])
+    npc_speed: speed
+    keep(npc_speed in [70kph..120kph])
+    trigger_dist: length
+    keep(trigger_dist in [15m..50m])
+    lc_dur: time
+    keep(lc_dur in [2.0s..5.0s])
+    ped_speed: speed
+    keep(ped_speed in [0.8mps..1.8mps])
+    safe_gap: length
+    keep(safe_gap in [15.0m..40.0m])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            lane(direction: same)
+            distance(from: npc, behind_by: safe_gap)
+            road(type: straight)
+            weather(condition: dry)
+            lighting(condition: dawn)
+        serial():
+            npc.drive() with:
+                speed(npc_speed)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(distance(from: npc, to: ped) < trigger_dist)
+            ped.walk() with:
+                speed(ped_speed)
+                direction(across_road: true)

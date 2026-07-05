@@ -1,0 +1,37 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC039 — Atropelamento Pedestre [Concreto 03] — Papel do ego: Vítima
+# ODD      : Declive/Aclive / Diurno / Seco
+# Modal    : Multi-veículo+Ciclista+Pedestre
+# Acidentes: 2  Óbitos: 3  Taxa: 150.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc039_atropelamento_pedestre_vitima_concreto_03:
+
+    ego: car
+    npc: car
+    ped: pedestrian
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(72.3kph)
+            lane(direction: same)
+            road(type: sloped)
+            weather(condition: dry, fog_range: 716.6m, precipitation: 0.000, friction: 0.855)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                speed(62.5kph)
+                lane(adjacent_to: ego)
+            wait(distance(from: npc, to: ped) < 33.8m)
+            ped.walk() with:
+                speed(1.36mps)
+                direction(across_road: true)
+            npc.change_lane() with:
+                direction(toward_ego: true)
+                duration(3.01s)

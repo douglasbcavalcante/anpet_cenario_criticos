@@ -1,0 +1,30 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC002 — Queda de Ocupante [Funcional] — Papel do ego: Espectador
+# ODD      : Reta / Noturno / Neblina
+# Modal    : Pesado+Ciclista
+# Acidentes: 4  Óbitos: 4  Taxa: 100.0%
+# FEAF     : 2.0  Wilson (95%): 51.0%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc002_queda_de_ocupante_espectador_funcional:
+
+    ego: car
+    npc: truck
+
+    do parallel():
+        ego.drive() with:
+            lane(direction: same)
+            road(type: straight)
+            weather(condition: fog)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(any_elapsed_time: true)
+            npc.brake() with:

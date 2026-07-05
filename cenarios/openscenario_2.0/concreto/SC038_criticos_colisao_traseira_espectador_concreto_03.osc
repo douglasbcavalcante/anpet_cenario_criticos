@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC038 — Colisão Traseira [Concreto 03] — Papel do ego: Espectador
+# ODD      : Reta / Noturno / Seco
+# Modal    : Pesado
+# Acidentes: 6,217  Óbitos: 352  Taxa: 5.7%
+# FEAF     : 280.9  Wilson (95%): 4.5%  Criticidade: Baixo
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc038_colisao_traseira_espectador_concreto_03:
+
+    ego: car
+    npc1: truck
+    npc2: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(90.4kph)
+            lane(direction: same)
+            distance(from: npc1, behind_by: 27.1m)
+            road(type: straight)
+            weather(condition: dry, fog_range: 722.9m, precipitation: 0.000, friction: 0.843)
+            lighting(condition: night)
+        serial():
+            npc1.drive() with:
+                speed(76.1kph)
+                lane(direction: same)
+                distance(from: npc2, behind_by: 82.4m)
+            npc2.drive() with:
+                speed(78.2kph)
+                lane(direction: same)
+                position(ahead_of: npc1)
+            wait(distance(from: npc1, to: npc2) < 64.9m)
+            npc2.brake() with:
+                rate(5.87mps2)

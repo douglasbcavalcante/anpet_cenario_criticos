@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC031 — Colisão com Objeto [Concreto 01] — Papel do ego: Causador
+# ODD      : Reta / Noturno / Seco
+# Modal    : Moto
+# Acidentes: 2,237  Óbitos: 407  Taxa: 18.2%
+# FEAF     : 352.2  Wilson (95%): 15.7%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc031_colisao_com_objeto_causador_concreto_01:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(73.3kph)
+            road(type: straight)
+            weather(condition: dry, fog_range: 508.0m, precipitation: 0.000, friction: 0.811)
+            lighting(condition: night)
+        serial():
+            wait(elapsed_time() > 4.35s)
+            ego.change_lane() with:
+                offset(2.87m)
+                direction(toward_shoulder: true)

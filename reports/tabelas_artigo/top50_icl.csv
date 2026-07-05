@@ -1,0 +1,51 @@
+rank,evento_l1,odd_l2,modal_l3,n_acidentes,wilson_pct,icl
+1,Atropelamento Pedestre,Reta / Noturno / Outro,Multi-veículo+Pesado+Pedestre,4,51.0,0.3169
+2,Queda de Ocupante,Reta / Noturno / Neblina,Pesado+Ciclista,4,51.0,0.3169
+3,Queda de Ocupante,Declive/Aclive / Noturno / Neblina,Pesado,4,51.0,0.3169
+4,Capotamento/Tombamento,Reta / Anoitecer / Neblina,Pesado,3,43.8,0.3163
+5,Queda de Ocupante,Curva / Anoitecer / Chuva,Multi-veículo+Pesado,3,43.8,0.3163
+6,Saída de Pista,Reta / Noturno / Neblina,Pesado+Ciclista,3,43.8,0.3163
+7,Atropelamento Pedestre,Reta / Noturno / Seco,Multi-veículo+Pesado+Ciclista+Pedestre,3,43.8,0.3163
+8,Capotamento/Tombamento,Declive/Aclive / Diurno / Chuva,Multi-veículo+Pesado+Pedestre,3,43.8,0.3163
+9,Atropelamento Pedestre,Declive/Aclive / Amanhecer / Seco,Multi-veículo+Moto,3,43.8,0.3163
+10,Atropelamento Pedestre,Declive/Aclive / Noturno / Chuva,Multi-veículo+Pesado+Ciclista,3,43.8,0.3163
+11,Atropelamento Pedestre,Declive/Aclive / Amanhecer / Seco,Multi-veículo+Pesado,3,43.8,0.3163
+12,Incêndio,Declive/Aclive / Noturno / Outro,Multi-veículo+Pesado,3,43.8,0.3163
+13,Atropelamento Pedestre,Reta / Noturno / Neblina,Multi-veículo+Pedestre,3,43.8,0.3163
+14,Capotamento/Tombamento,Declive/Aclive / Diurno / Seco,Multi-veículo+Moto+Pedestre,3,43.8,0.3163
+15,Atropelamento Pedestre,Reta / Noturno / Outro,Multi-veículo+Pesado+Moto,3,43.8,0.3163
+16,Atropelamento Pedestre,Obra-de-Arte / Noturno / Seco,Moto,5,56.6,0.3156
+17,Queda de Ocupante,Curva / Diurno / Chuva,2 VLs,5,56.6,0.3156
+18,Atropelamento Pedestre,Outro / Noturno / Seco,Pesado+Moto,6,61.0,0.3133
+19,Atropelamento Pedestre,Declive/Aclive / Noturno / Chuva,Multi-veículo+Moto,6,61.0,0.3133
+20,Colisão Traseira,Outro / Noturno / Seco,Pesado+Ciclista,2,34.2,0.3116
+21,Queda de Ocupante,Outro / Noturno / Seco,Multi-veículo+Pesado+Moto+Ciclista,2,34.2,0.3116
+22,Capotamento/Tombamento,Outro / Noturno / Chuva,Multi-veículo+Pesado+Moto,2,34.2,0.3116
+23,Incêndio,Obra-de-Arte / Amanhecer / Seco,Multi-veículo+Pesado,2,34.2,0.3116
+24,Capotamento/Tombamento,Declive/Aclive / Anoitecer / Neblina,Pesado,2,34.2,0.3116
+25,Queda de Ocupante,Reta / Diurno / Chuva,2 VLs,2,34.2,0.3116
+26,Colisão Frontal,Interseção / Diurno / Chuva,Pesado+Ciclista,2,34.2,0.3116
+27,Saída de Pista,Rotatória / Noturno / Neblina,Moto,2,34.2,0.3116
+28,Colisão Transversal,Curva / Anoitecer / Chuva,Multi-veículo,2,34.2,0.3116
+29,Colisão Frontal,Curva / Amanhecer / Outro,Moto,2,34.2,0.3116
+30,Incêndio,Curva / Diurno / Seco,Multi-veículo+Moto,2,34.2,0.3116
+31,Saída de Pista,Reta / Amanhecer / Neblina,Multi-veículo+Pesado+Moto,2,34.2,0.3116
+32,Derramamento de Carga,Declive/Aclive / Amanhecer / Neblina,Multi-veículo+Pesado,2,34.2,0.3116
+33,Incêndio,Obra-de-Arte / Noturno / Seco,Pesado+Moto,2,34.2,0.3116
+34,Colisão Frontal,Interseção / Noturno / Seco,Multi-veículo+Pesado+Ciclista,2,34.2,0.3116
+35,Colisão com Objeto,Curva / Noturno / Seco,Multi-veículo+Pesado+Ciclista,2,34.2,0.3116
+36,Queda de Ocupante,Declive/Aclive / Diurno / Chuva,2 VLs,2,34.2,0.3116
+37,Atropelamento Pedestre,Declive/Aclive / Noturno / Outro,Moto,2,34.2,0.3116
+38,Atropelamento Pedestre,Interseção / Anoitecer / Seco,Multi-veículo+Pesado+Moto,2,34.2,0.3116
+39,Atropelamento Pedestre,Declive/Aclive / Diurno / Seco,Multi-veículo+Ciclista+Pedestre,2,34.2,0.3116
+40,Queda de Ocupante,Curva / Anoitecer / Seco,Multi-veículo+Pesado,2,34.2,0.3116
+41,Queda de Ocupante,Declive/Aclive / Noturno / Outro,Pesado,2,34.2,0.3116
+42,Atropelamento Pedestre,Reta / Amanhecer / Seco,Pesado+Ciclista,2,34.2,0.3116
+43,Colisão com Objeto,Obra-de-Arte / Anoitecer / Seco,Pedestre,2,34.2,0.3116
+44,Incêndio,Curva / Noturno / Seco,Multi-veículo+Pesado+Moto,2,34.2,0.3116
+45,Incêndio,Curva / Amanhecer / Seco,Multi-veículo+Pesado,2,34.2,0.3116
+46,Queda de Ocupante,Declive/Aclive / Noturno / Neblina,1 VL,2,34.2,0.3116
+47,Colisão Transversal,Declive/Aclive / Noturno / Chuva,Multi-veículo+Pesado+Ciclista,2,34.2,0.3116
+48,Incêndio,Declive/Aclive / Amanhecer / Seco,Pesado+Moto,2,34.2,0.3116
+49,Saída de Pista,Reta / Amanhecer / Outro,Pesado+Moto,2,34.2,0.3116
+50,Atropelamento Animal,Reta / Amanhecer / Adverso,Moto,2,34.2,0.3116

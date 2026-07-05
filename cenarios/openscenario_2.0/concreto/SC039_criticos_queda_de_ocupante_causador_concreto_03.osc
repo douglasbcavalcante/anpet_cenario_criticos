@@ -1,0 +1,27 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC039 — Queda de Ocupante [Concreto 03] — Papel do ego: Causador
+# ODD      : Reta / Diurno / Seco
+# Modal    : Multi-veículo+Pesado+Moto
+# Acidentes: 1,637  Óbitos: 324  Taxa: 19.8%
+# FEAF     : 277.3  Wilson (95%): 16.9%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc039_queda_de_ocupante_causador_concreto_03:
+
+    ego: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(94.6kph)
+            road(type: straight)
+            weather(condition: dry, fog_range: 701.6m, precipitation: 0.000, friction: 0.841)
+            lighting(condition: daylight)
+        serial():
+            wait(elapsed_time() > 6.77s)
+            ego.brake() with:
+                rate(5.74mps2)

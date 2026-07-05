@@ -1,0 +1,35 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC017 — Saída de Pista [Concreto 04] — Papel do ego: Espectador
+# ODD      : Reta / Diurno / Seco
+# Modal    : 1 VL
+# Acidentes: 12,347  Óbitos: 607  Taxa: 4.9%
+# FEAF     : 477.0  Wilson (95%): 3.9%  Criticidade: Baixo
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc017_saida_de_pista_espectador_concreto_04:
+
+    ego: car
+    npc: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(100.6kph)
+            lane(direction: same)
+            distance(from: npc, behind_by: 34.1m)
+            road(type: straight)
+            weather(condition: dry, fog_range: 825.4m, precipitation: 0.000, friction: 0.877)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                speed(99.6kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 8.44s)
+            npc.change_lane() with:
+                offset(4.65m)
+                direction(toward_shoulder: true)

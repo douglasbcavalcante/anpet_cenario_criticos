@@ -1,0 +1,44 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC029 — Colisão Frontal [Lógico] — Papel do ego: Vítima
+# ODD      : Curva / Amanhecer / Outro
+# Modal    : Moto
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc029_colisao_frontal_vitima_logico:
+
+    ego: car
+    npc: motorcycle
+
+    ego_speed: speed
+    keep(ego_speed in [50kph..100kph])
+    npc_speed: speed
+    keep(npc_speed in [50kph..100kph])
+    npc_start: length
+    keep(npc_start in [350m..600m])
+    trigger_dist: length
+    keep(trigger_dist in [100m..220m])
+    lc_dur: time
+    keep(lc_dur in [2.5s..6.0s])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            road(type: curved)
+            weather(condition: dry)
+            lighting(condition: dawn)
+        serial():
+            npc.drive() with:
+                speed(npc_speed)
+                lane(direction: opposite)
+                distance(from: ego, greater_than: npc_start)
+            wait(distance(from: ego, to: npc) < trigger_dist)
+            npc.change_lane() with:
+                direction(toward_ego: true)
+                duration(lc_dur)

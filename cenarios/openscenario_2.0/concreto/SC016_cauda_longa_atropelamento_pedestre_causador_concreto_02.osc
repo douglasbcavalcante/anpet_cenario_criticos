@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC016 — Atropelamento Pedestre [Concreto 02] — Papel do ego: Causador
+# ODD      : Obra-de-Arte / Noturno / Seco
+# Modal    : Moto
+# Acidentes: 5  Óbitos: 5  Taxa: 100.0%
+# FEAF     : 2.8  Wilson (95%): 56.6%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc016_atropelamento_pedestre_causador_concreto_02:
+
+    ego: car
+    ped: pedestrian
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(52.9kph)
+            road(type: bridge)
+            weather(condition: dry, fog_range: 604.4m, precipitation: 0.000, friction: 0.838)
+            lighting(condition: night)
+        serial():
+            wait(distance(from: ego, to: ped) < 27.4m)
+            ped.walk() with:
+                speed(1.18mps)
+                direction(across_road: true)

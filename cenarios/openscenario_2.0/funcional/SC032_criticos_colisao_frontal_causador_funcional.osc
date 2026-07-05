@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC032 — Colisão Frontal [Funcional] — Papel do ego: Causador
+# ODD      : Reta / Diurno / Seco
+# Modal    : Pesado+Moto
+# Acidentes: 884  Óbitos: 427  Taxa: 48.3%
+# FEAF     : 351.5  Wilson (95%): 39.8%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc032_colisao_frontal_causador_funcional:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel():
+        ego.drive() with:
+            road(type: straight)
+            weather(condition: dry)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                lane(direction: opposite)
+            wait(distance(from: ego, to: npc) < any)
+            ego.change_lane() with:
+                direction(toward_npc: true)

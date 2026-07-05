@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC014 — Capotamento/Tombamento [Lógico] — Papel do ego: Causador
+# ODD      : Declive/Aclive / Diurno / Seco
+# Modal    : Multi-veículo+Moto+Pedestre
+# Acidentes: 3  Óbitos: 3  Taxa: 100.0%
+# FEAF     : 1.3  Wilson (95%): 43.8%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc014_capotamento-tombamento_causador_logico:
+
+    ego: car
+
+    ego_speed: speed
+    keep(ego_speed in [50kph..100kph])
+    decel_rate: acceleration
+    keep(decel_rate in [3.0mps2..9.0mps2])
+    desvio_time: time
+    keep(desvio_time in [3.0s..10.0s])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            road(type: sloped)
+            weather(condition: dry)
+            lighting(condition: daylight)
+        serial():
+            wait(elapsed_time() > desvio_time)
+            ego.brake() with:
+                rate(decel_rate)

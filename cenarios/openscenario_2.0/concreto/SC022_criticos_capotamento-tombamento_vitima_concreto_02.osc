@@ -1,0 +1,33 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC022 — Capotamento/Tombamento [Concreto 02] — Papel do ego: Vítima
+# ODD      : Curva / Noturno / Seco
+# Modal    : Pesado
+# Acidentes: 4,076  Óbitos: 555  Taxa: 13.6%
+# FEAF     : 409.4  Wilson (95%): 10.0%  Criticidade: Médio
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc022_capotamento-tombamento_vitima_concreto_02:
+
+    ego: car
+    npc: truck
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(65.0kph)
+            lane(direction: same)
+            road(type: curved)
+            weather(condition: dry, fog_range: 624.3m, precipitation: 0.000, friction: 0.829)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                speed(51.4kph)
+                lane(adjacent_to: ego)
+            wait(elapsed_time() > 5.41s)
+            npc.change_lane() with:
+                direction(toward_ego: true)
+                duration(3.83s)

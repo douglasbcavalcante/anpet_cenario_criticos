@@ -1,0 +1,30 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC023 — Incêndio [Funcional] — Papel do ego: Vítima
+# ODD      : Obra-de-Arte / Amanhecer / Seco
+# Modal    : Multi-veículo+Pesado
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc023_incendio_vitima_funcional:
+
+    ego: car
+    npc: truck
+
+    do parallel():
+        ego.drive() with:
+            lane(direction: same)
+            road(type: bridge)
+            weather(condition: dry)
+            lighting(condition: dawn)
+        serial():
+            npc.drive() with:
+                lane(adjacent_to: ego)
+            wait(any_elapsed_time: true)
+            npc.change_lane() with:
+                direction(toward_ego: true)

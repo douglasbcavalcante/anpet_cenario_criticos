@@ -1,0 +1,35 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC016 — Saída de Pista [Concreto 05] — Papel do ego: Espectador
+# ODD      : Curva / Diurno / Seco
+# Modal    : Pesado
+# Acidentes: 5,196  Óbitos: 627  Taxa: 12.1%
+# FEAF     : 479.1  Wilson (95%): 9.2%  Criticidade: Médio
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc016_saida_de_pista_espectador_concreto_05:
+
+    ego: car
+    npc: truck
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(94.6kph)
+            lane(direction: same)
+            distance(from: npc, behind_by: 38.5m)
+            road(type: curved)
+            weather(condition: dry, fog_range: 971.8m, precipitation: 0.000, friction: 0.889)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                speed(87.4kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 9.77s)
+            npc.change_lane() with:
+                offset(5.96m)
+                direction(toward_shoulder: true)

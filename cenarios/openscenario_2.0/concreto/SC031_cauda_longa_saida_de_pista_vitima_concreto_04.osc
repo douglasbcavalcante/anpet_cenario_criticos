@@ -1,0 +1,33 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC031 — Saída de Pista [Concreto 04] — Papel do ego: Vítima
+# ODD      : Reta / Amanhecer / Neblina
+# Modal    : Multi-veículo+Pesado+Moto
+# Acidentes: 2  Óbitos: 3  Taxa: 150.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc031_saida_de_pista_vitima_concreto_04:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(105.8kph)
+            lane(direction: same)
+            road(type: straight)
+            weather(condition: fog, fog_range: 59.6m, precipitation: 0.035, friction: 0.810)
+            lighting(condition: dawn)
+        serial():
+            npc.drive() with:
+                speed(98.3kph)
+                lane(adjacent_to: ego)
+            wait(elapsed_time() > 7.66s)
+            npc.change_lane() with:
+                direction(toward_ego: true)
+                duration(3.81s)

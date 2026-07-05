@@ -1,0 +1,28 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC045 — Saída de Pista [Concreto 02] — Papel do ego: Causador
+# ODD      : Reta / Diurno / Seco
+# Modal    : Multi-veículo+Pesado
+# Acidentes: 1,311  Óbitos: 409  Taxa: 31.2%
+# FEAF     : 245.3  Wilson (95%): 18.7%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc045_saida_de_pista_causador_concreto_02:
+
+    ego: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(83.0kph)
+            road(type: straight)
+            weather(condition: dry, fog_range: 631.1m, precipitation: 0.000, friction: 0.840)
+            lighting(condition: daylight)
+        serial():
+            wait(elapsed_time() > 4.68s)
+            ego.change_lane() with:
+                offset(3.56m)
+                direction(toward_shoulder: true)

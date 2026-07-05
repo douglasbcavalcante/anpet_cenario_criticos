@@ -1,0 +1,35 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC009 — Saída de Pista [Lógico] — Papel do ego: Causador
+# ODD      : Reta / Noturno / Seco
+# Modal    : Pesado
+# Acidentes: 6,476  Óbitos: 789  Taxa: 12.2%
+# FEAF     : 589.6  Wilson (95%): 9.1%  Criticidade: Médio
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc009_saida_de_pista_causador_logico:
+
+    ego: car
+
+    ego_speed: speed
+    keep(ego_speed in [70kph..120kph])
+    desvio_time: time
+    keep(desvio_time in [3.0s..10.0s])
+    lane_offset: length
+    keep(lane_offset in [2.5m..6.0m])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            road(type: straight)
+            weather(condition: dry)
+            lighting(condition: night)
+        serial():
+            wait(elapsed_time() > desvio_time)
+            ego.change_lane() with:
+                offset(lane_offset)
+                direction(toward_shoulder: true)

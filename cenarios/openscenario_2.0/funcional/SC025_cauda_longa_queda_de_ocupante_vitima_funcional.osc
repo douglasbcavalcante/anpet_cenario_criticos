@@ -1,0 +1,30 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC025 — Queda de Ocupante [Funcional] — Papel do ego: Vítima
+# ODD      : Reta / Diurno / Chuva
+# Modal    : 2 VLs
+# Acidentes: 2  Óbitos: 3  Taxa: 150.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc025_queda_de_ocupante_vitima_funcional:
+
+    ego: car
+    npc: car
+
+    do parallel():
+        ego.drive() with:
+            lane(direction: same)
+            road(type: straight)
+            weather(condition: rain)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(any_elapsed_time: true)
+            npc.brake() with:

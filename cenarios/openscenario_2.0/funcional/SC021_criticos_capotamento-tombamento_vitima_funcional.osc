@@ -1,0 +1,30 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC021 — Capotamento/Tombamento [Funcional] — Papel do ego: Vítima
+# ODD      : Reta / Noturno / Seco
+# Modal    : Pesado
+# Acidentes: 5,328  Óbitos: 579  Taxa: 10.9%
+# FEAF     : 416.6  Wilson (95%): 7.8%  Criticidade: Médio
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc021_capotamento-tombamento_vitima_funcional:
+
+    ego: car
+    npc: truck
+
+    do parallel():
+        ego.drive() with:
+            lane(direction: same)
+            road(type: straight)
+            weather(condition: dry)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                lane(adjacent_to: ego)
+            wait(any_elapsed_time: true)
+            npc.change_lane() with:
+                direction(toward_ego: true)

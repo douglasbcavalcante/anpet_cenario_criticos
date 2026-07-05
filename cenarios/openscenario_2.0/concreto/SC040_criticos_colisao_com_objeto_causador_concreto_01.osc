@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC040 — Colisão com Objeto [Concreto 01] — Papel do ego: Causador
+# ODD      : Reta / Diurno / Seco
+# Modal    : 1 VL
+# Acidentes: 6,889  Óbitos: 371  Taxa: 5.4%
+# FEAF     : 275.1  Wilson (95%): 4.0%  Criticidade: Baixo
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc040_colisao_com_objeto_causador_concreto_01:
+
+    ego: car
+    npc: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(76.8kph)
+            road(type: straight)
+            weather(condition: dry, fog_range: 567.0m, precipitation: 0.000, friction: 0.818)
+            lighting(condition: daylight)
+        serial():
+            wait(elapsed_time() > 4.29s)
+            ego.change_lane() with:
+                offset(2.83m)
+                direction(toward_shoulder: true)

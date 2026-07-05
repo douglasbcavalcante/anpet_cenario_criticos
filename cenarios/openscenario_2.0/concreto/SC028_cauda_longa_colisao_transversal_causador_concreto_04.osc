@@ -1,0 +1,28 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC028 — Colisão Transversal [Concreto 04] — Papel do ego: Causador
+# ODD      : Curva / Anoitecer / Chuva
+# Modal    : Multi-veículo
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc028_colisao_transversal_causador_concreto_04:
+
+    ego: car
+    npc: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(87.6kph)
+            road(type: curved)
+            weather(condition: rain, fog_range: 286.4m, precipitation: 0.608, friction: 0.667)
+            lighting(condition: dusk)
+        serial():
+            wait(distance(from: ego, to: npc) < 64.7m)
+            ego.enter_road() with:
+                direction(perpendicular: true)

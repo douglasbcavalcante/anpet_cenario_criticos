@@ -1,0 +1,32 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC029 — Colisão Frontal [Concreto 01] — Papel do ego: Causador
+# ODD      : Curva / Amanhecer / Outro
+# Modal    : Moto
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc029_colisao_frontal_causador_concreto_01:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(54.5kph)
+            road(type: curved)
+            weather(condition: dry, fog_range: 329.6m, precipitation: 0.019, friction: 0.714)
+            lighting(condition: dawn)
+        serial():
+            npc.drive() with:
+                speed(42.9kph)
+                lane(direction: opposite)
+            wait(distance(from: ego, to: npc) < 119.4m)
+            ego.change_lane() with:
+                direction(toward_npc: true)
+                duration(2.66s)

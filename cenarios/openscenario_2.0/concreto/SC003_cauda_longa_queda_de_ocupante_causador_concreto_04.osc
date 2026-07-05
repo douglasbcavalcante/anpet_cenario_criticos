@@ -1,0 +1,27 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC003 — Queda de Ocupante [Concreto 04] — Papel do ego: Causador
+# ODD      : Declive/Aclive / Noturno / Neblina
+# Modal    : Pesado
+# Acidentes: 4  Óbitos: 7  Taxa: 175.0%
+# FEAF     : 2.0  Wilson (95%): 51.0%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc003_queda_de_ocupante_causador_concreto_04:
+
+    ego: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(84.0kph)
+            road(type: sloped)
+            weather(condition: fog, fog_range: 65.9m, precipitation: 0.030, friction: 0.817)
+            lighting(condition: night)
+        serial():
+            wait(elapsed_time() > 8.53s)
+            ego.brake() with:
+                rate(7.76mps2)

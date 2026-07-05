@@ -1,0 +1,28 @@
+grupo,n_celulas,feaf_mediana,feaf_max,icl_mediana,icl_max
+Pesado,1135,0.18,858.11,0.002,0.3169
+Moto,1033,0.18,1043.82,0.0005,0.3156
+2 VLs,790,0.0,218.13,0.0,0.3156
+Pesado+Moto,767,0.19,591.64,0.0123,0.3133
+Multi-veículo+Pesado,750,0.19,476.61,0.0147,0.3163
+Multi-veículo+Pesado+Moto,622,0.21,277.26,0.0261,0.3163
+Multi-veículo+Moto,598,0.0,127.61,0.0,0.3163
+1 VL,587,0.0,477.03,0.0,0.3116
+Ciclista,491,0.0,92.85,0.0,0.298
+Multi-veículo,486,0.0,53.98,0.0,0.3116
+Pesado+Ciclista,374,0.18,67.74,0.0089,0.3169
+Moto+Ciclista,351,0.0,17.91,0.0,0.298
+Moto+Pedestre,279,0.0,194.82,0.0,0.3116
+Pedestre,264,0.09,1856.87,0.0014,0.3116
+Pesado+Pedestre,237,0.18,1097.31,0.0065,0.3116
+Multi-veículo+Pesado+Ciclista,232,0.19,19.34,0.0321,0.3163
+Multi-veículo+Pesado+Pedestre,228,0.18,109.64,0.0283,0.3169
+Multi-veículo+Ciclista,214,0.0,14.49,0.0,0.3116
+Multi-veículo+Moto+Ciclista,163,0.0,10.37,0.0,0.298
+Multi-veículo+Pedestre,149,0.0,92.98,0.0,0.3163
+Multi-veículo+Moto+Pedestre,145,0.0,33.44,0.0,0.3163
+Multi-veículo+Pesado+Moto+Pedestre,128,0.09,25.07,0.0142,0.3116
+Multi-veículo+Pesado+Moto+Ciclista,79,0.18,4.38,0.0283,0.3116
+Multi-veículo+Ciclista+Pedestre,36,0.18,1.88,0.0384,0.3116
+Ciclista+Pedestre,30,0.0,0.19,0.0,0.086
+Multi-veículo+Pesado+Ciclista+Pedestre,23,0.0,1.32,0.0,0.3163
+Multi-veículo+Moto+Ciclista+Pedestre,21,0.0,0.21,0.0,0.298

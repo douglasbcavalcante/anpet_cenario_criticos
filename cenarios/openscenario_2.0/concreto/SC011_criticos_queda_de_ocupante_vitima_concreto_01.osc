@@ -1,0 +1,33 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC011 — Queda de Ocupante [Concreto 01] — Papel do ego: Vítima
+# ODD      : Reta / Diurno / Seco
+# Modal    : Moto
+# Acidentes: 27,958  Óbitos: 623  Taxa: 2.2%
+# FEAF     : 545.7  Wilson (95%): 2.0%  Criticidade: Baixo
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc011_queda_de_ocupante_vitima_concreto_01:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(77.6kph)
+            lane(direction: same)
+            road(type: straight)
+            weather(condition: dry, fog_range: 547.5m, precipitation: 0.000, friction: 0.805)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                speed(54.0kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 3.67s)
+            npc.brake() with:
+                rate(3.02mps2)

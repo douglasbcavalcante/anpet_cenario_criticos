@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC030 — Incêndio [Concreto 02] — Papel do ego: Espectador
+# ODD      : Curva / Diurno / Seco
+# Modal    : Multi-veículo+Moto
+# Acidentes: 2  Óbitos: 3  Taxa: 150.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc030_incendio_espectador_concreto_02:
+
+    ego: car
+    npc1: motorcycle
+    npc2: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(65.7kph)
+            lane(direction: same)
+            distance(from: npc, behind_by: 21.8m)
+            road(type: curved)
+            weather(condition: dry, fog_range: 656.5m, precipitation: 0.000, friction: 0.837)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                speed(54.7kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 5.40s)
+            npc.change_lane() with:
+                offset(3.55m)
+                direction(toward_shoulder: true)

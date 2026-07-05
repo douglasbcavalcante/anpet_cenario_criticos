@@ -1,0 +1,35 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC049 — Saída de Pista [Concreto 02] — Papel do ego: Espectador
+# ODD      : Reta / Amanhecer / Outro
+# Modal    : Pesado+Moto
+# Acidentes: 2  Óbitos: 3  Taxa: 150.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc049_saida_de_pista_espectador_concreto_02:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(81.4kph)
+            lane(direction: same)
+            distance(from: npc, behind_by: 21.8m)
+            road(type: straight)
+            weather(condition: dry, fog_range: 473.8m, precipitation: 0.025, friction: 0.741)
+            lighting(condition: dawn)
+        serial():
+            npc.drive() with:
+                speed(67.9kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 4.55s)
+            npc.change_lane() with:
+                offset(3.90m)
+                direction(toward_shoulder: true)

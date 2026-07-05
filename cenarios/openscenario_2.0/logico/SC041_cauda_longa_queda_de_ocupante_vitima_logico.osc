@@ -1,0 +1,42 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC041 — Queda de Ocupante [Lógico] — Papel do ego: Vítima
+# ODD      : Declive/Aclive / Noturno / Outro
+# Modal    : Pesado
+# Acidentes: 2  Óbitos: 6  Taxa: 300.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc041_queda_de_ocupante_vitima_logico:
+
+    ego: car
+    npc: truck
+
+    ego_speed: speed
+    keep(ego_speed in [50kph..100kph])
+    npc_speed: speed
+    keep(npc_speed in [50kph..100kph])
+    decel_rate: acceleration
+    keep(decel_rate in [3.0mps2..9.0mps2])
+    desvio_time: time
+    keep(desvio_time in [3.0s..10.0s])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            lane(direction: same)
+            road(type: sloped)
+            weather(condition: dry)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                speed(npc_speed)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > desvio_time)
+            npc.brake() with:
+                rate(decel_rate)

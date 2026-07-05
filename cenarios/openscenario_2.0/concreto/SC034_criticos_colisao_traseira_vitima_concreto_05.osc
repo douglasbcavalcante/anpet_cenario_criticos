@@ -1,0 +1,33 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC034 — Colisão Traseira [Concreto 05] — Papel do ego: Vítima
+# ODD      : Reta / Noturno / Seco
+# Modal    : Moto
+# Acidentes: 6,520  Óbitos: 395  Taxa: 6.1%
+# FEAF     : 320.8  Wilson (95%): 4.9%  Criticidade: Baixo
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc034_colisao_traseira_vitima_concreto_05:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(118.5kph)
+            lane(direction: same)
+            road(type: straight)
+            weather(condition: dry, fog_range: 910.4m, precipitation: 0.000, friction: 0.882)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                speed(100.7kph)
+                lane(direction: same)
+                distance(from: ego, behind_by: 113.8m)
+            wait(distance(from: ego, to: npc) < 93.1m)
+            ego.brake() with:
+                rate(8.77mps2)

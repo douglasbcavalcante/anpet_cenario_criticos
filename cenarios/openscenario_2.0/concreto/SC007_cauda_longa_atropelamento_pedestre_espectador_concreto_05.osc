@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC007 — Atropelamento Pedestre [Concreto 05] — Papel do ego: Espectador
+# ODD      : Reta / Noturno / Seco
+# Modal    : Multi-veículo+Pesado+Ciclista+Pedestre
+# Acidentes: 3  Óbitos: 5  Taxa: 166.7%
+# FEAF     : 1.3  Wilson (95%): 43.8%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc007_atropelamento_pedestre_espectador_concreto_05:
+
+    ego: car
+    npc: truck
+    ped: pedestrian
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(110.8kph)
+            lane(direction: same)
+            distance(from: npc, behind_by: 36.6m)
+            road(type: straight)
+            weather(condition: dry, fog_range: 914.5m, precipitation: 0.000, friction: 0.889)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                speed(118.8kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(distance(from: npc, to: ped) < 48.6m)
+            ped.walk() with:
+                speed(1.78mps)
+                direction(across_road: true)

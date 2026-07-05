@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC027 — Colisão Frontal [Funcional] — Papel do ego: Causador
+# ODD      : Curva / Diurno / Seco
+# Modal    : Pesado
+# Acidentes: 1,328  Óbitos: 577  Taxa: 43.4%
+# FEAF     : 372.9  Wilson (95%): 28.1%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc027_colisao_frontal_causador_funcional:
+
+    ego: car
+    npc: truck
+
+    do parallel():
+        ego.drive() with:
+            road(type: curved)
+            weather(condition: dry)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                lane(direction: opposite)
+            wait(distance(from: ego, to: npc) < any)
+            ego.change_lane() with:
+                direction(toward_npc: true)

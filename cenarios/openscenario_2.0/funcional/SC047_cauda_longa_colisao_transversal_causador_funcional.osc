@@ -1,0 +1,27 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC047 — Colisão Transversal [Funcional] — Papel do ego: Causador
+# ODD      : Declive/Aclive / Noturno / Chuva
+# Modal    : Multi-veículo+Pesado+Ciclista
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc047_colisao_transversal_causador_funcional:
+
+    ego: car
+    npc: truck
+
+    do parallel():
+        ego.drive() with:
+            road(type: sloped)
+            weather(condition: rain)
+            lighting(condition: night)
+        serial():
+            wait(distance(from: ego, to: npc) < any)
+            ego.enter_road() with:
+                direction(perpendicular: true)

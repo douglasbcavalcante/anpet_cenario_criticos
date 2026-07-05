@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC050 — Atropelamento Animal [Concreto 02] — Papel do ego: Causador
+# ODD      : Reta / Amanhecer / Adverso
+# Modal    : Moto
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc050_atropelamento_animal_causador_concreto_02:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(81.8kph)
+            road(type: straight)
+            weather(condition: snow, fog_range: 69.5m, precipitation: 0.209, friction: 0.550)
+            lighting(condition: dawn)
+        serial():
+            wait(elapsed_time() > 5.70s)
+            ego.change_lane() with:
+                offset(3.61m)
+                direction(toward_shoulder: true)

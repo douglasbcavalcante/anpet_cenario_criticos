@@ -1,0 +1,47 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC047 — Colisão Transversal [Lógico] — Papel do ego: Espectador
+# ODD      : Declive/Aclive / Noturno / Chuva
+# Modal    : Multi-veículo+Pesado+Ciclista
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc047_colisao_transversal_espectador_logico:
+
+    ego: car
+    npc1: truck
+    npc2: car
+
+    ego_speed: speed
+    keep(ego_speed in [50kph..100kph])
+    npc1_speed: speed
+    keep(npc1_speed in [50kph..100kph])
+    npc2_speed: speed
+    keep(npc2_speed in [50kph..100kph])
+    trigger_dist: length
+    keep(trigger_dist in [30m..80m])
+    safe_gap: length
+    keep(safe_gap in [15.0m..40.0m])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            lane(direction: same)
+            distance(from: npc2, behind_by: safe_gap)
+            road(type: sloped)
+            weather(condition: rain)
+            lighting(condition: night)
+        serial():
+            npc2.drive() with:
+                speed(npc2_speed)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(distance(from: npc1, to: npc2) < trigger_dist)
+            npc1.enter_road() with:
+                speed(npc1_speed)
+                direction(perpendicular: true)

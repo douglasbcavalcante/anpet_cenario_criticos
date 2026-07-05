@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SC037 — Atropelamento Pedestre — Papel do ego: Espectador
+  ODD      : Declive/Aclive / Noturno / Outro
+  Modal    : Moto
+  ADAS     : AEB-VRU-Pedestrian, V2X-GLOSA
+  Acidentes: 2  |  Óbitos: 2  |  Taxa fatal: 100.0%
+  FEAF     : 0.7     |  Wilson (95%): 34.2%
+  Criticidade: Crítico
+  Padrão   : ASAM OpenSCENARIO 1.0
+-->
+<OpenScenario>
+  <FileHeader description="SC037 Atropelamento Pedestre — Declive/Aclive / Noturno / Outro — Moto — Espectador"
+              author="PRF-AV-Pipeline"
+              date="2026-07-04T00:00:00"
+              revMajor="1" revMinor="0"/>
+
+  <ParameterDeclarations>
+    <!-- Instância concreta — valores amostrados por Latin Hypercube -->
+    <ParameterDeclaration name="EgoInitSpeed"       parameterType="double"  value="18.466"/>
+    <ParameterDeclaration name="NpcInitSpeed"        parameterType="double"  value="13.524"/>
+    <ParameterDeclaration name="NpcStartS"           parameterType="double"  value="142.4"/>
+    <!-- Papel "espectador": 2º NPC e distância de observação segura -->
+    <ParameterDeclaration name="Npc2InitSpeed"        parameterType="double"  value="14.696"/>
+    <ParameterDeclaration name="SafeGapDistance"      parameterType="double"  value="22.8"/>
+    <ParameterDeclaration name="TriggerDistance"     parameterType="double"  value="24.4"/>
+    <ParameterDeclaration name="LaneChangeDuration"  parameterType="double"  value="2.99"/>
+    <ParameterDeclaration name="DecelRate"           parameterType="double"  value="5.32"/>
+    <ParameterDeclaration name="DesvioStartTime"     parameterType="double"  value="4.57"/>
+    <ParameterDeclaration name="LaneOffset"          parameterType="double"  value="3.41"/>
+    <ParameterDeclaration name="EgoMaxSpeed"         parameterType="double"  value="24.335"/>
+    <ParameterDeclaration name="AcelRate"            parameterType="double"  value="1.85"/>
+    <ParameterDeclaration name="PedSpeed"            parameterType="double"  value="1.09"/>
+    <ParameterDeclaration name="SunIntensity"        parameterType="double"  value="0.000"/>
+    <ParameterDeclaration name="SunElevation"        parameterType="double"  value="-16.22"/>
+    <ParameterDeclaration name="SimDateTime"         parameterType="string"  value="2026-06-16T02:00:00"/>
+    <ParameterDeclaration name="FogVisualRange"      parameterType="double"  value="488.8"/>
+    <ParameterDeclaration name="PrecipIntensity"     parameterType="double"  value="0.035"/>
+    <ParameterDeclaration name="RoadFriction"        parameterType="double"  value="0.752"/>
+    <ParameterDeclaration name="SimDuration"         parameterType="double"  value="30"/>
+    <ParameterDeclaration name="PedStartX"           parameterType="double"  value="200.0"/>
+    <ParameterDeclaration name="PedStartY"           parameterType="double"  value="3.5"/>
+  </ParameterDeclarations>
+
+  <CatalogLocations>
+    <VehicleCatalog>
+      <Directory path="Catalogs/Vehicles"/>
+    </VehicleCatalog>
+    <PedestrianCatalog>
+      <Directory path="Catalogs/Pedestrians"/>
+    </PedestrianCatalog>
+    <ControllerCatalog>
+      <Directory path="Catalogs/Controllers"/>
+    </ControllerCatalog>
+  </CatalogLocations>
+
+  <RoadNetwork>
+    <LogicFile filepath="Maps/prf_declive_5pct.xodr"/>
+  </RoadNetwork>
+
+  <Entities>
+    <ScenarioObject name="Ego">
+      <CatalogReference catalogName="VehicleCatalog" entryName="car_white"/>
+    </ScenarioObject>
+    <ScenarioObject name="Npc">
+      <CatalogReference catalogName="VehicleCatalog" entryName="motorcycle_01"/>
+    </ScenarioObject>
+    <ScenarioObject name="Ped">
+      <CatalogReference catalogName="PedestrianCatalog" entryName="pedestrian_adult"/>
+    </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+        <GlobalAction>
+          <EnvironmentAction>
+            <Environment name="Env">
+              <TimeOfDay animation="false" dateTime="2026-06-16T02:00:00"/>
+              <Weather cloudState="cloudy">
+                <Sun intensity="0.000" azimuth="180.0" elevation="-16.22"/>
+                <Fog visualRange="488.8"/>
+                <Precipitation precipitationType="dry" intensity="0.035"/>
+              </Weather>
+              <RoadCondition frictionScaleFactor="0.752"/>
+            </Environment>
+          </EnvironmentAction>
+        </GlobalAction>
+        <Private entityRef="Ego">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <LanePosition roadId="1" laneId="-1" s="10.0" offset="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="Ego">
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsDimension="time" dynamicsShape="step" value="0.0"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="18.466"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="Npc">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <LanePosition roadId="1" laneId="-1" s="142.4" offset="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="Npc">
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsDimension="time" dynamicsShape="step" value="0.0"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="13.524"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="Ped">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <WorldPosition x="200.0" y="3.5" z="0.0" h="1.5708"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+  <Story name="AtropelamentoPedestreStory">
+    <Act name="Act1">
+      <ManeuverGroup name="Mgr" maximumExecutionCount="1">
+        <Actors selectTriggeringEntities="false">
+          <EntityRef entityRef="Ped"/>
+        </Actors>
+        <Maneuver name="Maneuver1">
+          <Event name="Evt1" priority="overwrite">
+            <Action name="ActCaminhar">
+              <PrivateAction>
+                <LongitudinalAction>
+                  <SpeedAction>
+                    <SpeedActionDynamics dynamicsDimension="time" dynamicsShape="step" value="0.0"/>
+                    <SpeedActionTarget>
+                      <AbsoluteTargetSpeed value="1.09"/>
+                    </SpeedActionTarget>
+                  </SpeedAction>
+                </LongitudinalAction>
+              </PrivateAction>
+            </Action>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="DistTrigger" delay="0" conditionEdge="rising">
+              <ByEntityCondition>
+                <TriggeringEntities triggeringEntitiesRule="any">
+                  <EntityRef entityRef="Npc"/>
+                </TriggeringEntities>
+                <EntityCondition>
+                  <RelativeDistanceCondition entityRef="Ped"
+                                              relativeDistanceType="cartesianDistance"
+                                              value="24.4"
+                                              freespace="false"
+                                              rule="lessThan"/>
+                </EntityCondition>
+              </ByEntityCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+          </Event>
+        </Maneuver>
+      </ManeuverGroup>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="SimStart" delay="0" conditionEdge="none">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+    </Act>
+  </Story>
+
+  <StopTrigger>
+    <ConditionGroup>
+      <Condition name="FimSimulacao" delay="0" conditionEdge="rising">
+        <ByValueCondition>
+          <SimulationTimeCondition value="30" rule="greaterThan"/>
+        </ByValueCondition>
+      </Condition>
+    </ConditionGroup>
+  </StopTrigger>
+  </Storyboard>
+</OpenScenario>

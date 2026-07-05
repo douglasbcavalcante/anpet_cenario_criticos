@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC007 — Capotamento/Tombamento [Concreto 01] — Papel do ego: Espectador
+# ODD      : Reta / Noturno / Seco
+# Modal    : Moto
+# Acidentes: 11,631  Óbitos: 888  Taxa: 7.6%
+# FEAF     : 774.3  Wilson (95%): 6.7%  Criticidade: Médio
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc007_capotamento-tombamento_espectador_concreto_01:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(79.8kph)
+            lane(direction: same)
+            distance(from: npc, behind_by: 15.9m)
+            road(type: straight)
+            weather(condition: dry, fog_range: 565.3m, precipitation: 0.000, friction: 0.803)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                speed(53.6kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 3.19s)
+            npc.brake() with:
+                rate(3.08mps2)

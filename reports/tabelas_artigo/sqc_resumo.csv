@@ -1,0 +1,7 @@
+nivel,categoria,n_arquivos,n_nao_avaliavel,n_xsd_valido,n_xsd_invalido,n_com_erro_arquivo,n_com_erro_dinamico,n_com_aviso_posicao
+concreto,cauda_longa,750,0,750,0,0,0,750
+concreto,criticos,750,0,750,0,0,0,750
+funcional,cauda_longa,150,150,0,0,0,0,0
+funcional,criticos,150,150,0,0,0,0,0
+logico,cauda_longa,150,0,150,0,0,0,150
+logico,criticos,150,0,150,0,0,0,150

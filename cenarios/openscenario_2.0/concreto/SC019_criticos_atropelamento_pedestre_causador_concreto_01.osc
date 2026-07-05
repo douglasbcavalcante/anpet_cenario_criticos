@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC019 — Atropelamento Pedestre [Concreto 01] — Papel do ego: Causador
+# ODD      : Reta / Diurno / Seco
+# Modal    : Pesado+Pedestre
+# Acidentes: 1,872  Óbitos: 509  Taxa: 27.2%
+# FEAF     : 462.4  Wilson (95%): 24.7%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc019_atropelamento_pedestre_causador_concreto_01:
+
+    ego: car
+    ped: pedestrian
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(71.3kph)
+            road(type: straight)
+            weather(condition: dry, fog_range: 502.2m, precipitation: 0.000, friction: 0.803)
+            lighting(condition: daylight)
+        serial():
+            wait(distance(from: ego, to: ped) < 20.7m)
+            ped.walk() with:
+                speed(1.00mps)
+                direction(across_road: true)

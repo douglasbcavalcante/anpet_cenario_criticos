@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC008 — Colisão Frontal [Funcional] — Papel do ego: Vítima
+# ODD      : Reta / Noturno / Seco
+# Modal    : Pesado+Moto
+# Acidentes: 1,097  Óbitos: 691  Taxa: 63.0%
+# FEAF     : 591.6  Wilson (95%): 53.9%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc008_colisao_frontal_vitima_funcional:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel():
+        ego.drive() with:
+            road(type: straight)
+            weather(condition: dry)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                lane(direction: opposite)
+            wait(distance(from: ego, to: npc) < any)
+            npc.change_lane() with:
+                direction(toward_ego: true)

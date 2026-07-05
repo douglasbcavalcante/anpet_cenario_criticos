@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC004 — Capotamento/Tombamento [Concreto 02] — Papel do ego: Espectador
+# ODD      : Reta / Anoitecer / Neblina
+# Modal    : Pesado
+# Acidentes: 3  Óbitos: 3  Taxa: 100.0%
+# FEAF     : 1.3  Wilson (95%): 43.8%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc004_capotamento-tombamento_espectador_concreto_02:
+
+    ego: car
+    npc: truck
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(85.9kph)
+            lane(direction: same)
+            distance(from: npc, behind_by: 21.2m)
+            road(type: straight)
+            weather(condition: fog, fog_range: 35.8m, precipitation: 0.018, friction: 0.780)
+            lighting(condition: dusk)
+        serial():
+            npc.drive() with:
+                speed(75.1kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 5.58s)
+            npc.brake() with:
+                rate(4.54mps2)

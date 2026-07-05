@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC040 — Queda de Ocupante [Lógico] — Papel do ego: Causador
+# ODD      : Curva / Anoitecer / Seco
+# Modal    : Multi-veículo+Pesado
+# Acidentes: 2  Óbitos: 3  Taxa: 150.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc040_queda_de_ocupante_causador_logico:
+
+    ego: car
+
+    ego_speed: speed
+    keep(ego_speed in [50kph..100kph])
+    decel_rate: acceleration
+    keep(decel_rate in [3.0mps2..9.0mps2])
+    desvio_time: time
+    keep(desvio_time in [3.0s..10.0s])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            road(type: curved)
+            weather(condition: dry)
+            lighting(condition: dusk)
+        serial():
+            wait(elapsed_time() > desvio_time)
+            ego.brake() with:
+                rate(decel_rate)

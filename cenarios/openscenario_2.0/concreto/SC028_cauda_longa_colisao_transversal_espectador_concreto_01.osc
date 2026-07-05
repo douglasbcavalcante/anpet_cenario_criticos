@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC028 — Colisão Transversal [Concreto 01] — Papel do ego: Espectador
+# ODD      : Curva / Anoitecer / Chuva
+# Modal    : Multi-veículo
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc028_colisao_transversal_espectador_concreto_01:
+
+    ego: car
+    npc1: car
+    npc2: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(56.9kph)
+            lane(direction: same)
+            distance(from: npc2, behind_by: 19.1m)
+            road(type: curved)
+            weather(condition: rain, fog_range: 121.0m, precipitation: 0.285, friction: 0.576)
+            lighting(condition: dusk)
+        serial():
+            npc2.drive() with:
+                speed(45.3kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(distance(from: npc1, to: npc2) < 35.9m)
+            npc1.enter_road() with:
+                speed(35.5kph)
+                direction(perpendicular: true)

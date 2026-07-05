@@ -1,0 +1,27 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC013 — Capotamento/Tombamento [Concreto 01] — Papel do ego: Causador
+# ODD      : Reta / Diurno / Seco
+# Modal    : Pesado
+# Acidentes: 9,331  Óbitos: 719  Taxa: 7.7%
+# FEAF     : 538.8  Wilson (95%): 5.8%  Criticidade: Médio
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc013_capotamento-tombamento_causador_concreto_01:
+
+    ego: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(72.1kph)
+            road(type: straight)
+            weather(condition: dry, fog_range: 527.7m, precipitation: 0.000, friction: 0.805)
+            lighting(condition: daylight)
+        serial():
+            wait(elapsed_time() > 4.38s)
+            ego.brake() with:
+                rate(4.12mps2)

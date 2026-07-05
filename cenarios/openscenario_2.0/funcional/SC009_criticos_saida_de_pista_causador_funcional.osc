@@ -1,0 +1,26 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC009 — Saída de Pista [Funcional] — Papel do ego: Causador
+# ODD      : Reta / Noturno / Seco
+# Modal    : Pesado
+# Acidentes: 6,476  Óbitos: 789  Taxa: 12.2%
+# FEAF     : 589.6  Wilson (95%): 9.1%  Criticidade: Médio
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc009_saida_de_pista_causador_funcional:
+
+    ego: car
+
+    do parallel():
+        ego.drive() with:
+            road(type: straight)
+            weather(condition: dry)
+            lighting(condition: night)
+        serial():
+            wait(any_elapsed_time: true)
+            ego.change_lane() with:
+                direction(toward_shoulder: true)

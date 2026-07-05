@@ -1,0 +1,32 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC041 — Colisão Frontal [Concreto 01] — Papel do ego: Causador
+# ODD      : Reta / Noturno / Seco
+# Modal    : Multi-veículo+Pesado
+# Acidentes: 826  Óbitos: 439  Taxa: 53.1%
+# FEAF     : 264.7  Wilson (95%): 32.0%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc041_colisao_frontal_causador_concreto_01:
+
+    ego: car
+    npc: truck
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(76.3kph)
+            road(type: straight)
+            weather(condition: dry, fog_range: 571.1m, precipitation: 0.000, friction: 0.806)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                speed(52.1kph)
+                lane(direction: opposite)
+            wait(distance(from: ego, to: npc) < 123.3m)
+            ego.change_lane() with:
+                direction(toward_npc: true)
+                duration(2.15s)

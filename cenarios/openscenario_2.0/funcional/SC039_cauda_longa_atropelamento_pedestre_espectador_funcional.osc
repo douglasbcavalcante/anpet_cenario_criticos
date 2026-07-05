@@ -1,0 +1,32 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC039 — Atropelamento Pedestre [Funcional] — Papel do ego: Espectador
+# ODD      : Declive/Aclive / Diurno / Seco
+# Modal    : Multi-veículo+Ciclista+Pedestre
+# Acidentes: 2  Óbitos: 3  Taxa: 150.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc039_atropelamento_pedestre_espectador_funcional:
+
+    ego: car
+    npc: car
+    ped: pedestrian
+
+    do parallel():
+        ego.drive() with:
+            lane(direction: same)
+            road(type: sloped)
+            weather(condition: dry)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(distance(from: npc, to: ped) < any)
+            ped.walk() with:
+                direction(across_road: true)

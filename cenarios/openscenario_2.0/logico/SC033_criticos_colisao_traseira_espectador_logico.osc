@@ -1,0 +1,54 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC033 — Colisão Traseira [Lógico] — Papel do ego: Espectador
+# ODD      : Reta / Noturno / Seco
+# Modal    : Pesado+Moto
+# Acidentes: 2,050  Óbitos: 394  Taxa: 19.2%
+# FEAF     : 325.6  Wilson (95%): 15.9%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc033_colisao_traseira_espectador_logico:
+
+    ego: car
+    npc1: motorcycle
+    npc2: car
+
+    ego_speed: speed
+    keep(ego_speed in [70kph..120kph])
+    npc1_speed: speed
+    keep(npc1_speed in [70kph..120kph])
+    npc2_speed: speed
+    keep(npc2_speed in [70kph..120kph])
+    npc1_start: length
+    keep(npc1_start in [40m..120m])
+    trigger_dist: length
+    keep(trigger_dist in [30m..100m])
+    decel_rate: acceleration
+    keep(decel_rate in [3.0mps2..9.0mps2])
+    safe_gap: length
+    keep(safe_gap in [15.0m..40.0m])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            lane(direction: same)
+            distance(from: npc1, behind_by: safe_gap)
+            road(type: straight)
+            weather(condition: dry)
+            lighting(condition: night)
+        serial():
+            npc1.drive() with:
+                speed(npc1_speed)
+                lane(direction: same)
+                distance(from: npc2, behind_by: npc1_start)
+            npc2.drive() with:
+                speed(npc2_speed)
+                lane(direction: same)
+                position(ahead_of: npc1)
+            wait(distance(from: npc1, to: npc2) < trigger_dist)
+            npc2.brake() with:
+                rate(decel_rate)

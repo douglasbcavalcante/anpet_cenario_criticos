@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC035 — Colisão com Objeto [Concreto 01] — Papel do ego: Causador
+# ODD      : Curva / Noturno / Seco
+# Modal    : Multi-veículo+Pesado+Ciclista
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc035_colisao_com_objeto_causador_concreto_01:
+
+    ego: car
+    npc: truck
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(57.5kph)
+            road(type: curved)
+            weather(condition: dry, fog_range: 580.7m, precipitation: 0.000, friction: 0.801)
+            lighting(condition: night)
+        serial():
+            wait(elapsed_time() > 3.36s)
+            ego.change_lane() with:
+                offset(2.55m)
+                direction(toward_shoulder: true)

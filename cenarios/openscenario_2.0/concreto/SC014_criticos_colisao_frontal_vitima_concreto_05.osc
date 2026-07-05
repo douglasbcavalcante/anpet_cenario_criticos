@@ -1,0 +1,33 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC014 — Colisão Frontal [Concreto 05] — Papel do ego: Vítima
+# ODD      : Reta / Noturno / Seco
+# Modal    : Moto
+# Acidentes: 2,299  Óbitos: 684  Taxa: 29.8%
+# FEAF     : 538.2  Wilson (95%): 23.4%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc014_colisao_frontal_vitima_concreto_05:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(110.4kph)
+            road(type: straight)
+            weather(condition: dry, fog_range: 901.3m, precipitation: 0.000, friction: 0.883)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                speed(112.9kph)
+                lane(direction: opposite)
+                distance(from: ego, greater_than: 590.3m)
+            wait(distance(from: ego, to: npc) < 212.3m)
+            npc.change_lane() with:
+                direction(toward_ego: true)
+                duration(4.64s)

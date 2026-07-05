@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SC026 — Colisão Frontal — Papel do ego: Causador
+  ODD      : Interseção / Diurno / Chuva
+  Modal    : Pesado+Ciclista
+  ADAS     : AEB-FCW, LKA
+  Acidentes: 2  |  Óbitos: 2  |  Taxa fatal: 100.0%
+  FEAF     : 0.7     |  Wilson (95%): 34.2%
+  Criticidade: Crítico
+  Padrão   : ASAM OpenSCENARIO 1.0
+-->
+<OpenScenario>
+  <FileHeader description="SC026 Colisão Frontal — Interseção / Diurno / Chuva — Pesado+Ciclista — Causador"
+              author="PRF-AV-Pipeline"
+              date="2026-07-04T00:00:00"
+              revMajor="1" revMinor="0"/>
+
+  <ParameterDeclarations>
+
+    <!-- ═══ VELOCIDADES (m/s) ════════════════════════════════════════════════
+         ODD geometria: Interseção
+         Faixa: [30, 80] km/h = [8.33, 22.22] m/s  -->
+    <ParameterDeclaration name="EgoInitSpeed"       parameterType="double"  value="13.889"/>
+    <!-- range: [8.333, 22.222] m/s | dist: uniform -->
+    <ParameterDeclaration name="NpcInitSpeed"        parameterType="double"  value="13.889"/>
+    <!-- range: [5.833, 22.222] m/s | dist: uniform -->
+
+    <!-- ═══ POSIÇÃO INICIAL DO NPC ══════════════════════════════════════════ -->
+    <ParameterDeclaration name="NpcStartS"           parameterType="double"  value="500"/>
+    <!-- range: [350, 600] m | dist: uniform -->
+
+    <!-- ═══ GATILHO E MANOBRA ═══════════════════════════════════════════════ -->
+    <ParameterDeclaration name="TriggerDistance"     parameterType="double"  value="160"/>
+    <!-- range: [100, 220] m | dist: uniform -->
+    <ParameterDeclaration name="LaneChangeDuration"  parameterType="double"  value="2.0"/>
+    <!-- range: [1.0, 3.0] s | dist: uniform -->
+    <ParameterDeclaration name="DecelRate"           parameterType="double"  value="5.5"/>
+    <!-- range: [3.0, 9.0] m/s² | dist: uniform -->
+    <ParameterDeclaration name="DesvioStartTime"     parameterType="double"  value="5.0"/>
+    <!-- range: [3.0, 10.0] s | dist: uniform -->
+    <ParameterDeclaration name="LaneOffset"          parameterType="double"  value="4.0"/>
+    <!-- range: [2.5, 6.0] m | dist: uniform -->
+    <ParameterDeclaration name="EgoMaxSpeed"         parameterType="double"  value="17.361"/>
+    <!-- range: [13.889, 31.111] m/s | dist: uniform -->
+    <ParameterDeclaration name="AcelRate"            parameterType="double"  value="2.0"/>
+    <!-- range: [1.0, 4.0] m/s² | dist: uniform -->
+    <ParameterDeclaration name="PedSpeed"            parameterType="double"  value="1.2"/>
+    <!-- range: [0.8, 1.8] m/s | dist: uniform -->
+
+    <!-- ═══ ILUMINAÇÃO ═══════════════════════════════════════════════════════
+         ODD iluminação: Diurno
+         Intensidade: [0.85, 1.0]  Elevação: [25.0°, 70.0°]  -->
+    <ParameterDeclaration name="SunIntensity"        parameterType="double"  value="0.950"/>
+    <!-- range: [0.85, 1.0] | dist: uniform -->
+    <ParameterDeclaration name="SunElevation"        parameterType="double"  value="45.0"/>
+    <!-- range: [25.0, 70.0] degrees | dist: uniform -->
+    <ParameterDeclaration name="SimDateTime"         parameterType="string"  value="2026-06-15T10:00:00"/>
+
+    <!-- ═══ CONDIÇÕES CLIMÁTICAS ═════════════════════════════════════════════
+         ODD clima: Chuva | Precipitação: rain | Nuvens: overcast  -->
+    <ParameterDeclaration name="FogVisualRange"      parameterType="double"  value="200.0"/>
+    <!-- range: [100.0, 350.0] m | dist: uniform -->
+    <ParameterDeclaration name="PrecipIntensity"     parameterType="double"  value="0.50"/>
+    <!-- range: [0.25, 0.8] | dist: uniform -->
+    <ParameterDeclaration name="RoadFriction"        parameterType="double"  value="0.650"/>
+    <!-- range: [0.55, 0.72] | dist: uniform -->
+
+    <!-- ═══ CONTROLE ══════════════════════════════════════════════════════════ -->
+    <ParameterDeclaration name="SimDuration"         parameterType="double"  value="30"/>
+    <ParameterDeclaration name="PedStartX"           parameterType="double"  value="200.0"/>
+    <ParameterDeclaration name="PedStartY"           parameterType="double"  value="3.5"/>
+
+  </ParameterDeclarations>
+
+  <CatalogLocations>
+    <VehicleCatalog>
+      <Directory path="Catalogs/Vehicles"/>
+    </VehicleCatalog>
+    <PedestrianCatalog>
+      <Directory path="Catalogs/Pedestrians"/>
+    </PedestrianCatalog>
+    <ControllerCatalog>
+      <Directory path="Catalogs/Controllers"/>
+    </ControllerCatalog>
+  </CatalogLocations>
+
+  <RoadNetwork>
+    <LogicFile filepath="Maps/prf_intersecao.xodr"/>
+  </RoadNetwork>
+
+  <Entities>
+    <ScenarioObject name="Ego">
+      <CatalogReference catalogName="VehicleCatalog" entryName="car_white"/>
+    </ScenarioObject>
+    <ScenarioObject name="Npc">
+      <CatalogReference catalogName="VehicleCatalog" entryName="truck_semitrailer"/>
+    </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+        <GlobalAction>
+          <EnvironmentAction>
+            <Environment name="Env">
+              <TimeOfDay animation="false" dateTime="2026-06-15T10:00:00"/>
+              <Weather cloudState="overcast">
+                <Sun intensity="0.95" azimuth="180.0" elevation="45.0"/>
+                <Fog visualRange="200.0"/>
+                <Precipitation precipitationType="rain" intensity="0.5"/>
+              </Weather>
+              <RoadCondition frictionScaleFactor="0.65"/>
+            </Environment>
+          </EnvironmentAction>
+        </GlobalAction>
+        <Private entityRef="Ego">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <LanePosition roadId="1" laneId="-1" s="10.0" offset="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="Ego">
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsDimension="time" dynamicsShape="step" value="0.0"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="13.889"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="Npc">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <LanePosition roadId="1" laneId="1" s="500" offset="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="Npc">
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsDimension="time" dynamicsShape="step" value="0.0"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="13.889"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+  <Story name="ColisaoFrontalStory">
+    <Act name="Act1">
+      <ManeuverGroup name="Mgr" maximumExecutionCount="1">
+        <Actors selectTriggeringEntities="false">
+          <EntityRef entityRef="Ego"/>
+        </Actors>
+        <Maneuver name="Maneuver1">
+          <Event name="Evt1" priority="overwrite">
+            <Action name="ActLaneChange">
+              <PrivateAction>
+                <LateralAction>
+                  <LaneChangeAction>
+                    <LaneChangeActionDynamics dynamicsShape="sinusoidal"
+                                              value="2.0"
+                                              dynamicsDimension="time"/>
+                    <LaneChangeTarget>
+                      <AbsoluteTargetLane value="-1"/>
+                    </LaneChangeTarget>
+                  </LaneChangeAction>
+                </LateralAction>
+              </PrivateAction>
+            </Action>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="DistTrigger" delay="0" conditionEdge="rising">
+              <ByEntityCondition>
+                <TriggeringEntities triggeringEntitiesRule="any">
+                  <EntityRef entityRef="Ego"/>
+                </TriggeringEntities>
+                <EntityCondition>
+                  <RelativeDistanceCondition entityRef="Npc"
+                                              relativeDistanceType="longitudinal"
+                                              value="160"
+                                              freespace="false"
+                                              rule="lessThan"/>
+                </EntityCondition>
+              </ByEntityCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+          </Event>
+        </Maneuver>
+      </ManeuverGroup>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="SimStart" delay="0" conditionEdge="none">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+    </Act>
+  </Story>
+
+  <StopTrigger>
+    <ConditionGroup>
+      <Condition name="FimSimulacao" delay="0" conditionEdge="rising">
+        <ByValueCondition>
+          <SimulationTimeCondition value="30" rule="greaterThan"/>
+        </ByValueCondition>
+      </Condition>
+    </ConditionGroup>
+  </StopTrigger>
+  </Storyboard>
+</OpenScenario>

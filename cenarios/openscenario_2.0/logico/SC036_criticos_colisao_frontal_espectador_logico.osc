@@ -1,0 +1,54 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC036 — Colisão Frontal [Lógico] — Papel do ego: Espectador
+# ODD      : Curva / Noturno / Seco
+# Modal    : Pesado
+# Acidentes: 1,027  Óbitos: 467  Taxa: 45.5%
+# FEAF     : 306.3  Wilson (95%): 29.8%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc036_colisao_frontal_espectador_logico:
+
+    ego: car
+    npc1: truck
+    npc2: car
+
+    ego_speed: speed
+    keep(ego_speed in [50kph..100kph])
+    npc1_speed: speed
+    keep(npc1_speed in [50kph..100kph])
+    npc2_speed: speed
+    keep(npc2_speed in [50kph..100kph])
+    npc1_start: length
+    keep(npc1_start in [350m..600m])
+    trigger_dist: length
+    keep(trigger_dist in [100m..220m])
+    lc_dur: time
+    keep(lc_dur in [2.5s..6.0s])
+    safe_gap: length
+    keep(safe_gap in [15.0m..40.0m])
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(ego_speed)
+            lane(direction: same)
+            distance(from: npc2, behind_by: safe_gap)
+            road(type: curved)
+            weather(condition: dry)
+            lighting(condition: night)
+        serial():
+            npc1.drive() with:
+                speed(npc1_speed)
+                lane(direction: opposite)
+            npc2.drive() with:
+                speed(npc2_speed)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(distance(from: npc1, to: npc2) < trigger_dist)
+            npc1.change_lane() with:
+                direction(toward_npc2: true)
+                duration(lc_dur)

@@ -1,0 +1,4 @@
+cluster,n_acidentes,n_obitos,n_graves,top_tracado,top_meteo,top_fase_dia,top_tipo_pista,taxa_obito_pct,taxa_grave_pct,score_av,rank,algo
+1,577607,45192,152345,Reta,Céu Claro,Pleno dia,Simples,7.824004902987672,26.375199746540467,7039948.2,1,HDBSCAN
+0,31253,3783,8520,Reta,Céu Claro,Amanhecer,Simples,12.1044379739545,27.261382907240904,372130.7,2,HDBSCAN
+2,35247,2598,9992,Reta,Céu Claro,Anoitecer,Simples,7.370840071495446,28.34851193009334,345243.2,3,HDBSCAN

@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC021 — Queda de Ocupante [Concreto 05] — Papel do ego: Espectador
+# ODD      : Outro / Noturno / Seco
+# Modal    : Multi-veículo+Pesado+Moto+Ciclista
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc021_queda_de_ocupante_espectador_concreto_05:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(102.4kph)
+            lane(direction: same)
+            distance(from: npc, behind_by: 35.3m)
+            road(type: straight)
+            weather(condition: dry, fog_range: 935.1m, precipitation: 0.000, friction: 0.885)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                speed(107.3kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 9.91s)
+            npc.brake() with:
+                rate(8.07mps2)

@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC035 — Colisão com Objeto [Concreto 02] — Papel do ego: Espectador
+# ODD      : Curva / Noturno / Seco
+# Modal    : Multi-veículo+Pesado+Ciclista
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc035_colisao_com_objeto_espectador_concreto_02:
+
+    ego: car
+    npc1: truck
+    npc2: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(61.9kph)
+            lane(direction: same)
+            distance(from: npc, behind_by: 20.1m)
+            road(type: curved)
+            weather(condition: dry, fog_range: 636.3m, precipitation: 0.000, friction: 0.823)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                speed(60.5kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 5.55s)
+            npc.change_lane() with:
+                offset(3.63m)
+                direction(toward_shoulder: true)

@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC032 — Derramamento de Carga [Concreto 04] — Papel do ego: Causador
+# ODD      : Declive/Aclive / Amanhecer / Neblina
+# Modal    : Multi-veículo+Pesado
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc032_derramamento_de_carga_causador_concreto_04:
+
+    ego: car
+    npc: truck
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(84.8kph)
+            road(type: sloped)
+            weather(condition: fog, fog_range: 58.8m, precipitation: 0.039, friction: 0.828)
+            lighting(condition: dawn)
+        serial():
+            wait(elapsed_time() > 7.30s)
+            ego.change_lane() with:
+                offset(4.77m)
+                direction(toward_shoulder: true)

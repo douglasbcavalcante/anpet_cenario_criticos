@@ -1,0 +1,33 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC040 — Queda de Ocupante [Concreto 03] — Papel do ego: Vítima
+# ODD      : Curva / Anoitecer / Seco
+# Modal    : Multi-veículo+Pesado
+# Acidentes: 2  Óbitos: 3  Taxa: 150.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc040_queda_de_ocupante_vitima_concreto_03:
+
+    ego: car
+    npc: truck
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(75.6kph)
+            lane(direction: same)
+            road(type: curved)
+            weather(condition: dry, fog_range: 755.2m, precipitation: 0.000, friction: 0.859)
+            lighting(condition: dusk)
+        serial():
+            npc.drive() with:
+                speed(65.5kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 6.70s)
+            npc.brake() with:
+                rate(6.50mps2)

@@ -1,0 +1,12 @@
+grupo,n_celulas,feaf_mediana,feaf_max,icl_mediana,icl_max,n_criticos,n_cauda_longa
+Atropelamento Pedestre,20,1.68,1856.87,0.3124,0.3169,6,14
+Queda de Ocupante,16,2.04,1043.82,0.3116,0.3169,6,10
+Capotamento/Tombamento,15,395.39,774.31,0.0106,0.3163,10,5
+Saída de Pista,14,311.19,806.56,0.013,0.3163,10,4
+Colisão Frontal,14,328.88,858.11,0.0437,0.3116,11,3
+Incêndio,7,0.68,1.32,0.3116,0.3163,0,7
+Colisão com Objeto,6,251.6,352.23,0.013,0.3116,4,2
+Colisão Traseira,4,300.83,325.56,0.0132,0.3116,3,1
+Colisão Transversal,2,0.68,0.68,0.3116,0.3116,0,2
+Atropelamento Animal,1,0.68,0.68,0.3116,0.3116,0,1
+Derramamento de Carga,1,0.68,0.68,0.3116,0.3116,0,1

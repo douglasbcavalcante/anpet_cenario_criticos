@@ -1,0 +1,30 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC039 — Queda de Ocupante [Funcional] — Papel do ego: Vítima
+# ODD      : Reta / Diurno / Seco
+# Modal    : Multi-veículo+Pesado+Moto
+# Acidentes: 1,637  Óbitos: 324  Taxa: 19.8%
+# FEAF     : 277.3  Wilson (95%): 16.9%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc039_queda_de_ocupante_vitima_funcional:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel():
+        ego.drive() with:
+            lane(direction: same)
+            road(type: straight)
+            weather(condition: dry)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(any_elapsed_time: true)
+            npc.brake() with:

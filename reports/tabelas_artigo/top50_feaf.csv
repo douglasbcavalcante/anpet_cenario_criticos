@@ -1,0 +1,51 @@
+rank,criticidade,evento_l1,odd_l2,modal_l3,n_acidentes,n_obitos,taxa_fatal_pct,wilson_pct,feaf
+1,Crítico,Atropelamento Pedestre,Reta / Noturno / Seco,Pedestre,5042,1944,38.6,36.8,1856.87
+2,Crítico,Atropelamento Pedestre,Reta / Noturno / Seco,Pesado+Pedestre,2272,1162,51.1,48.3,1097.31
+3,Médio,Queda de Ocupante,Reta / Noturno / Seco,Moto,15676,1181,7.5,6.7,1043.82
+4,Crítico,Colisão Frontal,Reta / Diurno / Seco,Pesado,2819,1279,45.4,30.4,858.11
+5,Alto,Colisão Frontal,Reta / Noturno / Seco,Pesado,2822,1208,42.8,29.2,824.65
+6,Médio,Saída de Pista,Reta / Diurno / Seco,Pesado,10278,1079,10.5,7.8,806.56
+7,Médio,Capotamento/Tombamento,Reta / Noturno / Seco,Moto,11631,888,7.6,6.7,774.31
+8,Crítico,Colisão Frontal,Reta / Noturno / Seco,Pesado+Moto,1097,691,63.0,53.9,591.64
+9,Médio,Saída de Pista,Reta / Noturno / Seco,Pesado,6476,789,12.2,9.1,589.63
+10,Alto,Queda de Ocupante,Reta / Noturno / Seco,Pesado+Moto,2227,688,30.9,26.3,586.27
+11,Baixo,Queda de Ocupante,Reta / Diurno / Seco,Moto,27958,623,2.2,2.0,545.66
+12,Médio,Capotamento/Tombamento,Curva / Diurno / Seco,Pesado,8541,695,8.1,6.3,538.96
+13,Médio,Capotamento/Tombamento,Reta / Diurno / Seco,Pesado,9331,719,7.7,5.8,538.84
+14,Alto,Colisão Frontal,Reta / Noturno / Seco,Moto,2299,684,29.8,23.4,538.21
+15,Médio,Queda de Ocupante,Reta / Diurno / Seco,Pesado+Moto,5659,599,10.6,9.3,525.22
+16,Médio,Saída de Pista,Curva / Diurno / Seco,Pesado,5196,627,12.1,9.2,479.12
+17,Baixo,Saída de Pista,Reta / Diurno / Seco,1 VL,12347,607,4.9,3.9,477.03
+18,Crítico,Colisão Frontal,Reta / Diurno / Seco,Multi-veículo+Pesado,1508,793,52.6,31.6,476.61
+19,Alto,Atropelamento Pedestre,Reta / Diurno / Seco,Pesado+Pedestre,1872,509,27.2,24.7,462.43
+20,Alto,Capotamento/Tombamento,Reta / Noturno / Seco,Pesado+Moto,1721,540,31.4,26.7,460.02
+21,Médio,Capotamento/Tombamento,Reta / Noturno / Seco,Pesado,5328,579,10.9,7.8,416.59
+22,Médio,Capotamento/Tombamento,Curva / Noturno / Seco,Pesado,4076,555,13.6,10.0,409.39
+23,Médio,Capotamento/Tombamento,Reta / Diurno / Seco,Pesado+Moto,4463,453,10.2,8.9,397.7
+24,Baixo,Capotamento/Tombamento,Reta / Diurno / Seco,Moto,21358,458,2.1,1.9,395.39
+25,Médio,Atropelamento Pedestre,Reta / Diurno / Seco,Pedestre,2716,423,15.6,14.0,380.54
+26,Baixo,Capotamento/Tombamento,Reta / Diurno / Seco,1 VL,8782,478,5.4,4.3,376.78
+27,Alto,Colisão Frontal,Curva / Diurno / Seco,Pesado,1328,577,43.4,28.1,372.9
+28,Baixo,Saída de Pista,Reta / Noturno / Seco,1 VL,9231,474,5.1,4.0,371.01
+29,Médio,Saída de Pista,Curva / Noturno / Seco,Pesado,2998,477,15.9,12.1,362.03
+30,Alto,Saída de Pista,Reta / Noturno / Seco,Moto,2329,436,18.7,15.4,357.89
+31,Alto,Colisão com Objeto,Reta / Noturno / Seco,Moto,2237,407,18.2,15.7,352.23
+32,Crítico,Colisão Frontal,Reta / Diurno / Seco,Pesado+Moto,884,427,48.3,39.8,351.48
+33,Alto,Colisão Traseira,Reta / Noturno / Seco,Pesado+Moto,2050,394,19.2,15.9,325.56
+34,Baixo,Colisão Traseira,Reta / Noturno / Seco,Moto,6520,395,6.1,4.9,320.77
+35,Crítico,Atropelamento Pedestre,Declive/Aclive / Noturno / Seco,Pedestre,725,346,47.7,43.6,315.83
+36,Alto,Colisão Frontal,Curva / Noturno / Seco,Pesado,1027,467,45.5,29.8,306.27
+37,Baixo,Capotamento/Tombamento,Reta / Noturno / Seco,1 VL,6147,380,6.2,4.9,298.95
+38,Baixo,Colisão Traseira,Reta / Noturno / Seco,Pesado,6217,352,5.7,4.5,280.9
+39,Alto,Queda de Ocupante,Reta / Diurno / Seco,Multi-veículo+Pesado+Moto,1637,324,19.8,16.9,277.26
+40,Baixo,Colisão com Objeto,Reta / Diurno / Seco,1 VL,6889,371,5.4,4.0,275.14
+41,Crítico,Colisão Frontal,Reta / Noturno / Seco,Multi-veículo+Pesado,826,439,53.1,32.0,264.71
+42,Médio,Saída de Pista,Reta / Diurno / Seco,Moto,3154,315,10.0,8.4,264.49
+43,Baixo,Colisão com Objeto,Reta / Noturno / Seco,1 VL,6723,339,5.0,3.9,259.07
+44,Médio,Saída de Pista,Declive/Aclive / Diurno / Seco,Pesado,3401,359,10.6,7.3,249.21
+45,Alto,Saída de Pista,Reta / Diurno / Seco,Multi-veículo+Pesado,1311,409,31.2,18.7,245.32
+46,Baixo,Colisão com Objeto,Reta / Diurno / Seco,Pesado,5096,324,6.4,4.8,244.12
+47,Alto,Colisão Frontal,Declive/Aclive / Diurno / Seco,Pesado,810,380,46.9,29.6,239.54
+48,Alto,Colisão Frontal,Curva / Diurno / Chuva,Pesado,952,405,42.5,24.5,233.0
+49,Crítico,Atropelamento Pedestre,Reta / Noturno / Chuva,Pedestre,704,259,36.8,33.0,232.54
+50,Médio,Queda de Ocupante,Declive/Aclive / Noturno / Seco,Moto,2684,273,10.2,8.6,230.55

@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC010 — Atropelamento Pedestre [Concreto 02] — Papel do ego: Causador
+# ODD      : Declive/Aclive / Noturno / Chuva
+# Modal    : Multi-veículo+Pesado+Ciclista
+# Acidentes: 3  Óbitos: 3  Taxa: 100.0%
+# FEAF     : 1.3  Wilson (95%): 43.8%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc010_atropelamento_pedestre_causador_concreto_02:
+
+    ego: car
+    ped: pedestrian
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(62.5kph)
+            road(type: sloped)
+            weather(condition: rain, fog_range: 170.5m, precipitation: 0.375, friction: 0.615)
+            lighting(condition: night)
+        serial():
+            wait(distance(from: ego, to: ped) < 25.2m)
+            ped.walk() with:
+                speed(1.04mps)
+                direction(across_road: true)

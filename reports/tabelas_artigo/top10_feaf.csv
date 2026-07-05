@@ -1,0 +1,11 @@
+rank,criticidade,evento_l1,odd_l2,modal_l3,n_acidentes,n_obitos,taxa_fatal_pct,wilson_pct,feaf
+1,Crítico,Atropelamento Pedestre,Reta / Noturno / Seco,Pedestre,5042,1944,38.6,36.8,1856.87
+2,Crítico,Atropelamento Pedestre,Reta / Noturno / Seco,Pesado+Pedestre,2272,1162,51.1,48.3,1097.31
+3,Médio,Queda de Ocupante,Reta / Noturno / Seco,Moto,15676,1181,7.5,6.7,1043.82
+4,Crítico,Colisão Frontal,Reta / Diurno / Seco,Pesado,2819,1279,45.4,30.4,858.11
+5,Alto,Colisão Frontal,Reta / Noturno / Seco,Pesado,2822,1208,42.8,29.2,824.65
+6,Médio,Saída de Pista,Reta / Diurno / Seco,Pesado,10278,1079,10.5,7.8,806.56
+7,Médio,Capotamento/Tombamento,Reta / Noturno / Seco,Moto,11631,888,7.6,6.7,774.31
+8,Crítico,Colisão Frontal,Reta / Noturno / Seco,Pesado+Moto,1097,691,63.0,53.9,591.64
+9,Médio,Saída de Pista,Reta / Noturno / Seco,Pesado,6476,789,12.2,9.1,589.63
+10,Alto,Queda de Ocupante,Reta / Noturno / Seco,Pesado+Moto,2227,688,30.9,26.3,586.27

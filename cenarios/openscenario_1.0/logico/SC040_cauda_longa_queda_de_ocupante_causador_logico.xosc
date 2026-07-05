@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SC040 — Queda de Ocupante — Papel do ego: Causador
+  ODD      : Curva / Anoitecer / Seco
+  Modal    : Multi-veículo+Pesado
+  ADAS     : Passive-Safety
+  Acidentes: 2  |  Óbitos: 3  |  Taxa fatal: 150.0%
+  FEAF     : 0.7     |  Wilson (95%): 34.2%
+  Criticidade: Crítico
+  Padrão   : ASAM OpenSCENARIO 1.0
+-->
+<OpenScenario>
+  <FileHeader description="SC040 Queda de Ocupante — Curva / Anoitecer / Seco — Multi-veículo+Pesado — Causador"
+              author="PRF-AV-Pipeline"
+              date="2026-07-04T00:00:00"
+              revMajor="1" revMinor="0"/>
+
+  <ParameterDeclarations>
+
+    <!-- ═══ VELOCIDADES (m/s) ════════════════════════════════════════════════
+         ODD geometria: Curva
+         Faixa: [50, 100] km/h = [13.89, 27.78] m/s  -->
+    <ParameterDeclaration name="EgoInitSpeed"       parameterType="double"  value="19.444"/>
+    <!-- range: [13.889, 27.778] m/s | dist: uniform -->
+    <ParameterDeclaration name="NpcInitSpeed"        parameterType="double"  value="19.444"/>
+    <!-- range: [9.722, 27.778] m/s | dist: uniform -->
+
+    <!-- ═══ POSIÇÃO INICIAL DO NPC ══════════════════════════════════════════ -->
+    <ParameterDeclaration name="NpcStartS"           parameterType="double"  value="200"/>
+    <!-- range: [100, 300] m | dist: uniform -->
+
+    <!-- ═══ GATILHO E MANOBRA ═══════════════════════════════════════════════ -->
+    <ParameterDeclaration name="TriggerDistance"     parameterType="double"  value="0"/>
+    <!-- range: [0, 0] m | dist: uniform -->
+    <ParameterDeclaration name="LaneChangeDuration"  parameterType="double"  value="4.0"/>
+    <!-- range: [2.5, 6.0] s | dist: uniform -->
+    <ParameterDeclaration name="DecelRate"           parameterType="double"  value="5.5"/>
+    <!-- range: [3.0, 9.0] m/s² | dist: uniform -->
+    <ParameterDeclaration name="DesvioStartTime"     parameterType="double"  value="5.0"/>
+    <!-- range: [3.0, 10.0] s | dist: uniform -->
+    <ParameterDeclaration name="LaneOffset"          parameterType="double"  value="4.0"/>
+    <!-- range: [2.5, 6.0] m | dist: uniform -->
+    <ParameterDeclaration name="EgoMaxSpeed"         parameterType="double"  value="24.306"/>
+    <!-- range: [19.444, 38.889] m/s | dist: uniform -->
+    <ParameterDeclaration name="AcelRate"            parameterType="double"  value="2.0"/>
+    <!-- range: [1.0, 4.0] m/s² | dist: uniform -->
+    <ParameterDeclaration name="PedSpeed"            parameterType="double"  value="1.2"/>
+    <!-- range: [0.8, 1.8] m/s | dist: uniform -->
+
+    <!-- ═══ ILUMINAÇÃO ═══════════════════════════════════════════════════════
+         ODD iluminação: Anoitecer
+         Intensidade: [0.1, 0.4]  Elevação: [-5.0°, 10.0°]  -->
+    <ParameterDeclaration name="SunIntensity"        parameterType="double"  value="0.250"/>
+    <!-- range: [0.1, 0.4] | dist: uniform -->
+    <ParameterDeclaration name="SunElevation"        parameterType="double"  value="3.0"/>
+    <!-- range: [-5.0, 10.0] degrees | dist: uniform -->
+    <ParameterDeclaration name="SimDateTime"         parameterType="string"  value="2026-06-15T18:30:00"/>
+
+    <!-- ═══ CONDIÇÕES CLIMÁTICAS ═════════════════════════════════════════════
+         ODD clima: Seco | Precipitação: dry | Nuvens: free  -->
+    <ParameterDeclaration name="FogVisualRange"      parameterType="double"  value="800.0"/>
+    <!-- range: [500.0, 1000.0] m | dist: uniform -->
+    <ParameterDeclaration name="PrecipIntensity"     parameterType="double"  value="0.00"/>
+    <!-- range: [0.0, 0.0] | dist: uniform -->
+    <ParameterDeclaration name="RoadFriction"        parameterType="double"  value="0.850"/>
+    <!-- range: [0.8, 0.9] | dist: uniform -->
+
+    <!-- ═══ CONTROLE ══════════════════════════════════════════════════════════ -->
+    <ParameterDeclaration name="SimDuration"         parameterType="double"  value="30"/>
+    <ParameterDeclaration name="PedStartX"           parameterType="double"  value="200.0"/>
+    <ParameterDeclaration name="PedStartY"           parameterType="double"  value="3.5"/>
+
+  </ParameterDeclarations>
+
+  <CatalogLocations>
+    <VehicleCatalog>
+      <Directory path="Catalogs/Vehicles"/>
+    </VehicleCatalog>
+    <PedestrianCatalog>
+      <Directory path="Catalogs/Pedestrians"/>
+    </PedestrianCatalog>
+    <ControllerCatalog>
+      <Directory path="Catalogs/Controllers"/>
+    </ControllerCatalog>
+  </CatalogLocations>
+
+  <RoadNetwork>
+    <LogicFile filepath="Maps/prf_curva_r250.xodr"/>
+  </RoadNetwork>
+
+  <Entities>
+    <ScenarioObject name="Ego">
+      <CatalogReference catalogName="VehicleCatalog" entryName="car_white"/>
+    </ScenarioObject>
+  </Entities>
+
+  <Storyboard>
+    <Init>
+      <Actions>
+        <GlobalAction>
+          <EnvironmentAction>
+            <Environment name="Env">
+              <TimeOfDay animation="false" dateTime="2026-06-15T18:30:00"/>
+              <Weather cloudState="free">
+                <Sun intensity="0.25" azimuth="180.0" elevation="3.0"/>
+                <Fog visualRange="800.0"/>
+                <Precipitation precipitationType="dry" intensity="0.0"/>
+              </Weather>
+              <RoadCondition frictionScaleFactor="0.85"/>
+            </Environment>
+          </EnvironmentAction>
+        </GlobalAction>
+        <Private entityRef="Ego">
+          <PrivateAction>
+            <TeleportAction>
+              <Position>
+                <LanePosition roadId="1" laneId="-1" s="10.0" offset="0.0"/>
+              </Position>
+            </TeleportAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="Ego">
+          <PrivateAction>
+            <LongitudinalAction>
+              <SpeedAction>
+                <SpeedActionDynamics dynamicsDimension="time" dynamicsShape="step" value="0.0"/>
+                <SpeedActionTarget>
+                  <AbsoluteTargetSpeed value="19.444"/>
+                </SpeedActionTarget>
+              </SpeedAction>
+            </LongitudinalAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+
+  <Story name="QuedaDeOcupanteStory">
+    <Act name="Act1">
+      <ManeuverGroup name="Mgr" maximumExecutionCount="1">
+        <Actors selectTriggeringEntities="false">
+          <EntityRef entityRef="Ego"/>
+        </Actors>
+        <Maneuver name="Maneuver1">
+          <Event name="Evt1" priority="overwrite">
+            <Action name="ActBrake">
+              <PrivateAction>
+                <LongitudinalAction>
+                  <SpeedAction>
+                    <SpeedActionDynamics dynamicsDimension="rate"
+                                        dynamicsShape="linear"
+                                        value="5.5"/>
+                    <SpeedActionTarget>
+                      <AbsoluteTargetSpeed value="0.0"/>
+                    </SpeedActionTarget>
+                  </SpeedAction>
+                </LongitudinalAction>
+              </PrivateAction>
+            </Action>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="TimeTrigger" delay="0" conditionEdge="rising">
+              <ByValueCondition>
+                <SimulationTimeCondition value="5.0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+          </Event>
+        </Maneuver>
+      </ManeuverGroup>
+        <StartTrigger>
+          <ConditionGroup>
+            <Condition name="SimStart" delay="0" conditionEdge="none">
+              <ByValueCondition>
+                <SimulationTimeCondition value="0" rule="greaterThan"/>
+              </ByValueCondition>
+            </Condition>
+          </ConditionGroup>
+        </StartTrigger>
+    </Act>
+  </Story>
+
+  <StopTrigger>
+    <ConditionGroup>
+      <Condition name="FimSimulacao" delay="0" conditionEdge="rising">
+        <ByValueCondition>
+          <SimulationTimeCondition value="30" rule="greaterThan"/>
+        </ByValueCondition>
+      </Condition>
+    </ConditionGroup>
+  </StopTrigger>
+  </Storyboard>
+</OpenScenario>

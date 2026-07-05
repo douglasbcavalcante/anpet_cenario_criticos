@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC041 — Queda de Ocupante [Concreto 01] — Papel do ego: Espectador
+# ODD      : Declive/Aclive / Noturno / Outro
+# Modal    : Pesado
+# Acidentes: 2  Óbitos: 6  Taxa: 300.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc041_queda_de_ocupante_espectador_concreto_01:
+
+    ego: car
+    npc: truck
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(51.2kph)
+            lane(direction: same)
+            distance(from: npc, behind_by: 18.5m)
+            road(type: sloped)
+            weather(condition: dry, fog_range: 376.3m, precipitation: 0.005, friction: 0.711)
+            lighting(condition: night)
+        serial():
+            npc.drive() with:
+                speed(43.5kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(elapsed_time() > 3.28s)
+            npc.brake() with:
+                rate(3.49mps2)

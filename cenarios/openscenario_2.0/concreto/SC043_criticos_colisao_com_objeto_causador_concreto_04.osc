@@ -1,0 +1,29 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC043 — Colisão com Objeto [Concreto 04] — Papel do ego: Causador
+# ODD      : Reta / Noturno / Seco
+# Modal    : 1 VL
+# Acidentes: 6,723  Óbitos: 339  Taxa: 5.0%
+# FEAF     : 259.1  Wilson (95%): 3.9%  Criticidade: Baixo
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc043_colisao_com_objeto_causador_concreto_04:
+
+    ego: car
+    npc: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(101.5kph)
+            road(type: straight)
+            weather(condition: dry, fog_range: 898.9m, precipitation: 0.000, friction: 0.876)
+            lighting(condition: night)
+        serial():
+            wait(elapsed_time() > 7.28s)
+            ego.change_lane() with:
+                offset(5.22m)
+                direction(toward_shoulder: true)

@@ -1,0 +1,33 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC023 — Incêndio [Concreto 03] — Papel do ego: Vítima
+# ODD      : Obra-de-Arte / Amanhecer / Seco
+# Modal    : Multi-veículo+Pesado
+# Acidentes: 2  Óbitos: 2  Taxa: 100.0%
+# FEAF     : 0.7  Wilson (95%): 34.2%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc023_incendio_vitima_concreto_03:
+
+    ego: car
+    npc: truck
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(63.1kph)
+            lane(direction: same)
+            road(type: bridge)
+            weather(condition: dry, fog_range: 748.9m, precipitation: 0.000, friction: 0.857)
+            lighting(condition: dawn)
+        serial():
+            npc.drive() with:
+                speed(53.4kph)
+                lane(adjacent_to: ego)
+            wait(elapsed_time() > 6.06s)
+            npc.change_lane() with:
+                direction(toward_ego: true)
+                duration(3.02s)

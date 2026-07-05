@@ -1,0 +1,28 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC006 — Saída de Pista [Concreto 02] — Papel do ego: Causador
+# ODD      : Reta / Noturno / Neblina
+# Modal    : Pesado+Ciclista
+# Acidentes: 3  Óbitos: 3  Taxa: 100.0%
+# FEAF     : 1.3  Wilson (95%): 43.8%  Criticidade: Crítico
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc006_saida_de_pista_causador_concreto_02:
+
+    ego: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(87.6kph)
+            road(type: straight)
+            weather(condition: fog, fog_range: 41.7m, precipitation: 0.018, friction: 0.788)
+            lighting(condition: night)
+        serial():
+            wait(elapsed_time() > 5.72s)
+            ego.change_lane() with:
+                offset(3.49m)
+                direction(toward_shoulder: true)

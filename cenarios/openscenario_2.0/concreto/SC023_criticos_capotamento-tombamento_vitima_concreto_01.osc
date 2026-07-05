@@ -1,0 +1,33 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC023 — Capotamento/Tombamento [Concreto 01] — Papel do ego: Vítima
+# ODD      : Reta / Diurno / Seco
+# Modal    : Pesado+Moto
+# Acidentes: 4,463  Óbitos: 453  Taxa: 10.2%
+# FEAF     : 397.7  Wilson (95%): 8.9%  Criticidade: Médio
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc023_capotamento-tombamento_vitima_concreto_01:
+
+    ego: car
+    npc: motorcycle
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(70.8kph)
+            lane(direction: same)
+            road(type: straight)
+            weather(condition: dry, fog_range: 551.6m, precipitation: 0.000, friction: 0.802)
+            lighting(condition: daylight)
+        serial():
+            npc.drive() with:
+                speed(60.6kph)
+                lane(adjacent_to: ego)
+            wait(elapsed_time() > 4.24s)
+            npc.change_lane() with:
+                direction(toward_ego: true)
+                duration(2.05s)

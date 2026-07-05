@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC033 — Colisão Traseira [Concreto 04] — Papel do ego: Espectador
+# ODD      : Reta / Noturno / Seco
+# Modal    : Pesado+Moto
+# Acidentes: 2,050  Óbitos: 394  Taxa: 19.2%
+# FEAF     : 325.6  Wilson (95%): 15.9%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc033_colisao_traseira_espectador_concreto_04:
+
+    ego: car
+    npc1: motorcycle
+    npc2: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(105.4kph)
+            lane(direction: same)
+            distance(from: npc1, behind_by: 33.0m)
+            road(type: straight)
+            weather(condition: dry, fog_range: 876.4m, precipitation: 0.000, friction: 0.868)
+            lighting(condition: night)
+        serial():
+            npc1.drive() with:
+                speed(82.5kph)
+                lane(direction: same)
+                distance(from: npc2, behind_by: 103.0m)
+            npc2.drive() with:
+                speed(82.8kph)
+                lane(direction: same)
+                position(ahead_of: npc1)
+            wait(distance(from: npc1, to: npc2) < 81.7m)
+            npc2.brake() with:
+                rate(7.13mps2)

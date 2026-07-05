@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC048 — Colisão Frontal [Concreto 03] — Papel do ego: Espectador
+# ODD      : Curva / Diurno / Chuva
+# Modal    : Pesado
+# Acidentes: 952  Óbitos: 405  Taxa: 42.5%
+# FEAF     : 233.0  Wilson (95%): 24.5%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+scenario sc048_colisao_frontal_espectador_concreto_03:
+
+    ego: car
+    npc1: truck
+    npc2: car
+
+    do parallel(duration: 30s):
+        ego.drive() with:
+            speed(78.1kph)
+            lane(direction: same)
+            distance(from: npc2, behind_by: 25.6m)
+            road(type: curved)
+            weather(condition: rain, fog_range: 224.9m, precipitation: 0.540, friction: 0.642)
+            lighting(condition: daylight)
+        serial():
+            npc1.drive() with:
+                speed(64.2kph)
+                lane(direction: opposite)
+            npc2.drive() with:
+                speed(73.5kph)
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(distance(from: npc1, to: npc2) < 165.9m)
+            npc1.change_lane() with:
+                direction(toward_npc2: true)
+                duration(3.93s)

@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# SC036 — Colisão Frontal [Funcional] — Papel do ego: Espectador
+# ODD      : Curva / Noturno / Seco
+# Modal    : Pesado
+# Acidentes: 1,027  Óbitos: 467  Taxa: 45.5%
+# FEAF     : 306.3  Wilson (95%): 29.8%  Criticidade: Alto
+# Gerado   : 2026-07-04T00:00:00
+# Padrão   : ASAM OpenSCENARIO 2.0 (OSC2 DSL)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+import osc.standard.base
+import osc.driving_library
+
+abstract scenario sc036_colisao_frontal_espectador_funcional:
+
+    ego: car
+    npc1: truck
+    npc2: car
+
+    do parallel():
+        ego.drive() with:
+            lane(direction: same)
+            road(type: curved)
+            weather(condition: dry)
+            lighting(condition: night)
+        serial():
+            npc1.drive() with:
+                lane(direction: opposite)
+            npc2.drive() with:
+                lane(direction: same)
+                position(ahead_of: ego)
+            wait(distance(from: npc1, to: npc2) < any)
+            npc1.change_lane() with:
+                direction(toward_npc2: true)
